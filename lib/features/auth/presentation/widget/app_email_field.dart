@@ -1,0 +1,37 @@
+import 'package:explore_egypt/core/theme/app_colors.dart';
+import 'package:explore_egypt/l10n/app_localizations.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+
+class AppEmailField extends StatelessWidget {
+  AppEmailField({super.key});
+  final _emailController = TextEditingController();
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final textTheme = Theme.of(context).textTheme;
+
+    return TextFormField(
+      controller: _emailController,
+      keyboardType: TextInputType.emailAddress,
+      style: textTheme.bodyLarge?.copyWith(fontSize: 14.sp),
+      decoration: InputDecoration(
+        hintText: l10n.emailHint,
+        hintStyle: textTheme.bodySmall?.copyWith(fontSize: 13.sp),
+        contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
+        prefixIcon: Icon(
+          Icons.mail_outline_rounded,
+          color: AppColors.textSecondary,
+          size: 20.sp,
+        ),
+      ),
+      validator: (value) {
+        if (value == null || value.trim().isEmpty) {
+          return l10n.emailRequired;
+        }
+        return null;
+      },
+    );
+  }
+}
