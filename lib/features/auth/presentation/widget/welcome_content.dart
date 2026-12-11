@@ -1,4 +1,5 @@
 import 'package:explore_egypt/features/auth/presentation/screen/loginscreen.dart';
+import 'package:explore_egypt/features/auth/presentation/screen/registerscreen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
@@ -76,7 +77,10 @@ class WelcomeContent extends StatelessWidget {
             height: 52,
             child: OutlinedButton(
               onPressed: () {
-                // Navigate to Create Account
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (context) => RegisterScreen()),
+                );
               },
               style: OutlinedButton.styleFrom(
                 backgroundColor: AppColors.surfaceElevated,

@@ -1,4 +1,3 @@
-
 {
   "@@locale": "en",
   "exploreEgypt": "EXPLORE EGYPT",
@@ -60,5 +59,123 @@
         "type": "String"
       }
     }
-  }
+  },
+  "exploreTitle": "Explore Destinations",
+  "searchHint": "Search cities, temples, beaches...",
+  "noDestinationsFound": "No matching destinations found",
+  "categoryAll": "All",
+  "categoryHistory": "History",
+  "categoryBeaches": "Beaches",
+  "categoryMuseums": "Museums",
+  "categoryNature": "Nature",
+  "destKarnakTitle": "Karnak Temple Complex",
+  "destKarnakLocation": "Luxor, Upper Egypt",
+  "destSharmTitle": "Sharm El Sheikh",
+  "destSharmLocation": "South Sinai, Red Sea",
+  "destGemTitle": "Grand Egyptian Museum",
+  "destGemLocation": "Giza, Greater Cairo",
+  "navHome": "Home",
+  "navExplore": "Explore",
+  "navMap": "Map",
+  "navProfile": "Profile",
+  "goodMorning": "GOOD MORNING",
+  "homeSearchHint": "Search Pyramids, Luxor, Nile...",
+  "featured": "Featured",
+  "editorsPick": "Editor's Pick",
+  "categories": "Categories",
+  "seeAll": "See all",
+  "recommended": "Recommended",
+  "viewAll": "View all",
+  "popularTrips": "Popular Trips",
+  "gizaPlateau": "GIZA PLATEAU",
+  "greatPyramids": "Great Pyramids & Sphinx",
+  "luxor": "Luxor",
+  "matrouh": "Matrouh",
+  "siwaOasis": "Siwa Oasis",
+  "popularTripDuration": "3 DAYS • ASWAN TO LUXOR",
+  "popularTripTitle": "Royal Nile Felucca Voyage",
+  "popularTripDescription": "Private guide & sunset dining",
+  "mapPlaceholder": "Map",
+  "profilePlaceholder": "Profile",
+  "categoriesTitle": "Categories",
+  "categoriesSubtitle": "Explore Egypt by experience",
+  "categoryHistoricalSites": "Historical Sites",
+  "categoryAdventures": "Adventures",
+  "categoryCities": "Cities",
+  "destinationsCount": "{count} destinations",
+  "@destinationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "searchResultsFor": "Results for \"{query}\"",
+  "@searchResultsFor": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "foundDestinationsCount": "Found {count} destinations",
+  "@foundDestinationsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "filterButton": "Filter",
+  "sortTopRated": "Top Rated",
+  "sortNearest": "Nearest",
+  "sortName": "Name",
+  "emptyStateToggle": "Empty State",
+  "searchResultAswan": "Aswan",
+  "searchResultAbuSimbel": "Abu Simbel Temples",
+  "settingsTitle": "Settings",
+  "settingsAccount": "Account Settings",
+  "settingsNotifications": "Notifications",
+  "settingsLanguageAppearance": "Language & Appearance",
+  "settingsPrivacy": "Privacy",
+  "settingsAboutApp": "About Explore Egypt",
+  "logoutButton": "Log Out",
+  "destinationDetailsTitle": "Destination Details",
+  "backButton": "Back",
+  "ratingLabel": "Rating",
+  "destinationHistoricalSite": "Historical site",
+  "destinationPhotoCount": "{count} photos",
+  "@destinationPhotoCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "destinationPhotoGalleryTitle": "Photo gallery",
+  "destinationAllPhotosTitle": "All photos",
+  "destinationReviewsCount": "({count})",
+  "@destinationReviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "destinationAbout": "About this destination",
+  "destinationKarnakDescription": "Built over two thousand years by successive pharaohs, Karnak is the largest ancient religious complex in the world, renowned for the Great Hypostyle Hall and the Avenue of Sphinxes.",
+  "destinationGenericDescription": "Discover the local highlights, culture, and experiences that make this destination unique.",
+  "destinationBasicInformation": "Essential information",
+  "destinationInformationVaries": "Varies by destination",
+  "destinationOpeningHours": "Opening hours",
+  "destinationOpeningHoursValue": "6:00 AM - 5:00 PM",
+  "destinationEntryFee": "Entry fee",
+  "destinationEntryFeeValue": "EGP 450",
+  "destinationBestSeason": "Best season",
+  "destinationBestSeasonValue": "October - April",
+  "destinationVisitDuration": "Visit duration",
+  "destinationVisitDurationValue": "2 - 3 hours",
+  "destinationShowOnMap": "Show on map",
+  "destinationPlanTrip": "Plan a trip",
+  "favoriteButton": "Add to favorites"
 }

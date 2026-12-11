@@ -1,8 +1,10 @@
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/features/auth/presentation/screen/onboarding_screen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 enum AppLanguageOption {
   english('en'),
@@ -26,8 +28,53 @@ class LanguageSelectionScreen extends StatefulWidget {
 class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
   AppLanguageOption _selectedLanguage = AppLanguageOption.english;
 
+  bool _isSaving = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadSavedLanguage();
+  }
+
+  Future<void> _loadSavedLanguage() async {
+    final prefs = await SharedPreferences.getInstance();
+
+    final savedLanguage = prefs.getString('app_language') ?? 'en';
+
+    final language = AppLanguageOption.values.firstWhere(
+      (option) => option.code == savedLanguage,
+      orElse: () => AppLanguageOption.english,
+    );
+
+    if (!mounted) return;
+
+    setState(() {
+      _selectedLanguage = language;
+    });
+  }
+
+  Future<void> _onLanguageSelected(AppLanguageOption language) async {
+    if (_selectedLanguage == language) return;
+
+    setState(() {
+      _selectedLanguage = language;
+    });
+
+    // Update application language immediately.
+    widget.onLocaleChange?.call(Locale(language.code));
+
+    // Save selected language.
+    try {
+      final prefs = await SharedPreferences.getInstance();
+
+      await prefs.setString('app_language', language.code);
+    } catch (e) {
+      debugPrint('Language save error: $e');
+    }
+  }
+
   void _onContinuePressed() {
-    widget.onLocaleChange?.call(Locale(_selectedLanguage.code));
+    if (_isSaving) return;
 
     Navigator.pushReplacement(
       context,
@@ -57,7 +104,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                   ),
                   SizedBox(height: 8.h),
                   Text(
-                    'EXPLORE EGYPT',
+                    l10n.exploreEgypt,
                     style: textTheme.bodySmall?.copyWith(
                       color: AppColors.primary,
                       fontSize: 10.sp,
@@ -101,9 +148,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                 subtitle: l10n.languageEnglishSubtitle,
                 isSelected: _selectedLanguage == AppLanguageOption.english,
                 onTap: () {
-                  setState(() {
-                    _selectedLanguage = AppLanguageOption.english;
-                  });
+                  _onLanguageSelected(AppLanguageOption.english);
                 },
               ),
 
@@ -114,9 +159,7 @@ class _LanguageSelectionScreenState extends State<LanguageSelectionScreen> {
                 subtitle: l10n.languageArabicSubtitle,
                 isSelected: _selectedLanguage == AppLanguageOption.arabic,
                 onTap: () {
-                  setState(() {
-                    _selectedLanguage = AppLanguageOption.arabic;
-                  });
+                  _onLanguageSelected(AppLanguageOption.arabic);
                 },
               ),
 

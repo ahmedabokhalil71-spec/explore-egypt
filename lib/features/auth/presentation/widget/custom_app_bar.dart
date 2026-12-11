@@ -1,4 +1,5 @@
 import 'package:explore_egypt/core/theme/app_colors.dart';
+import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -12,6 +13,7 @@ class ExploreEgyptAppBar extends StatelessWidget
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return AppBar(
       backgroundColor: Colors.transparent,
       foregroundColor: AppColors.textPrimary,
@@ -31,7 +33,7 @@ class ExploreEgyptAppBar extends StatelessWidget
           ),
           Gap(8.w),
           Text(
-            'Explore Egypt',
+            l10n.splashAppName,
             style: TextStyle(
               color: AppColors.primary,
               fontSize: 15.sp,

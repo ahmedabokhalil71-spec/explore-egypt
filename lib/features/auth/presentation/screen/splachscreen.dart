@@ -10,9 +10,11 @@ class SplashScreen extends StatefulWidget {
   const SplashScreen({
     super.key,
     this.splashDuration = const Duration(seconds: 4),
+    required this.onLocaleChange,
   });
 
   final Duration splashDuration;
+  final ValueChanged<Locale> onLocaleChange;
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -22,6 +24,7 @@ class _SplashScreenState extends State<SplashScreen>
     with SingleTickerProviderStateMixin {
   late final AnimationController _progressController;
   late final Animation<double> _progressAnimation;
+
   Timer? _navigationTimer;
 
   @override
@@ -51,7 +54,8 @@ class _SplashScreenState extends State<SplashScreen>
 
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
-        pageBuilder: (_, __, ___) => const LanguageSelectionScreen(),
+        pageBuilder: (_, __, ___) =>
+            LanguageSelectionScreen(onLocaleChange: widget.onLocaleChange),
         transitionsBuilder: (_, animation, __, child) {
           return FadeTransition(opacity: animation, child: child);
         },

@@ -80,7 +80,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                           ),
                           SizedBox(width: 6.w),
                           Text(
-                            'EXPLORE EGYPT',
+                            l10n.exploreEgypt,
                             style: textTheme.labelMedium?.copyWith(
                               color: AppColors.primaryLight,
                               fontSize: 12.sp,
