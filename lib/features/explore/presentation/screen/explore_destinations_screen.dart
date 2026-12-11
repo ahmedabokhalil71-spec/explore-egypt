@@ -264,7 +264,7 @@ class _ExploreDestinationsViewState extends State<ExploreDestinationsView> {
 
   Widget _buildBottomNavigationBar(AppLocalizations l10n) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.surface,
         border: Border(top: BorderSide(color: AppColors.border)),
       ),

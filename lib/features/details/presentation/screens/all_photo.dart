@@ -92,10 +92,11 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
 
   // دالة فتح الصورة في وضع ملء الشاشة
   void _openFullScreen(BuildContext context, GalleryItem item) {
+    final theme = Theme.of(context);
     showDialog(
       context: context,
       builder: (_) => Dialog(
-        backgroundColor: Colors.black.withValues(alpha: 0.92),
+        backgroundColor: theme.colorScheme.surface,
         insetPadding: const EdgeInsets.all(16),
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(20),
@@ -110,9 +111,9 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
                 child: Image.network(
                   item.imageUrl,
                   fit: BoxFit.contain,
-                  errorBuilder: (_, __, ___) => const Icon(
+                  errorBuilder: (_, __, ___) => Icon(
                     Icons.image_not_supported_outlined,
-                    color: Colors.white70,
+                    color: theme.colorScheme.onSurfaceVariant,
                     size: 48,
                   ),
                 ),
@@ -120,8 +121,10 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
             ),
             IconButton(
               onPressed: () => Navigator.pop(context),
-              icon: const Icon(Icons.close, color: Colors.white),
-              style: IconButton.styleFrom(backgroundColor: Colors.black54),
+              icon: Icon(Icons.close, color: theme.colorScheme.onSurface),
+              style: IconButton.styleFrom(
+                backgroundColor: theme.colorScheme.surfaceContainerHighest,
+              ),
             ),
           ],
         ),
@@ -134,7 +137,7 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
     final l10n = AppLocalizations.of(context)!;
     final currentItem = widget.galleryItems[_selectedIndex];
     const goldColor = AppColors.primary;
-    const innerCardBgColor = AppColors.surfaceElevated;
+    final innerCardBgColor = AppColors.surfaceElevated;
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -156,15 +159,15 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
                           style: TextStyle(
                             fontSize: 18,
                             fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                            color: AppColors.textPrimary,
                           ),
                         ),
                         const SizedBox(height: 2),
                         Text(
                           widget.destinationTitle,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12,
-                            color: Colors.white70,
+                            color: AppColors.textSecondary,
                           ),
                         ),
                         const SizedBox(height: 2),
@@ -194,14 +197,14 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
                           width: 38,
                           height: 38,
                           decoration: BoxDecoration(
-                            color: const Color(0xFF222731),
+                            color: AppColors.surfaceElevated,
                             shape: BoxShape.circle,
-                            border: Border.all(color: const Color(0xFF323846)),
+                            border: Border.all(color: AppColors.border),
                           ),
-                          child: const Icon(
+                          child: Icon(
                             Icons.arrow_forward, // يشير لليسار في RTL
                             size: 18,
-                            color: Colors.white,
+                            color: AppColors.textPrimary,
                           ),
                         ),
                       ),
@@ -230,10 +233,10 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
                             child: Image.network(
                               currentItem.imageUrl,
                               fit: BoxFit.cover,
-                              errorBuilder: (_, __, ___) => const Center(
+                              errorBuilder: (_, __, ___) => Center(
                                 child: Icon(
                                   Icons.image_not_supported_outlined,
-                                  color: Colors.white70,
+                                  color: AppColors.textSecondary,
                                   size: 48,
                                 ),
                               ),
@@ -264,9 +267,9 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(color: AppColors.border),
                                 ),
-                                child: const Icon(
+                                child: Icon(
                                   Icons.fullscreen,
-                                  color: Colors.white,
+                                  color: AppColors.textPrimary,
                                   size: 20,
                                 ),
                               ),
@@ -288,10 +291,10 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
                             Expanded(
                               child: Text(
                                 currentItem.title,
-                                style: const TextStyle(
+                                style: TextStyle(
                                   fontSize: 13.5,
                                   fontWeight: FontWeight.w600,
-                                  color: Colors.white,
+                                  color: AppColors.textPrimary,
                                 ),
                                 overflow: TextOverflow.ellipsis,
                               ),
@@ -321,7 +324,7 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
                   style: TextStyle(
                     fontSize: 14,
                     fontWeight: FontWeight.bold,
-                    color: Colors.white,
+                    color: AppColors.textPrimary,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -359,10 +362,10 @@ class _PhotoGalleryScreenState extends State<PhotoGalleryScreen> {
                           child: Image.network(
                             widget.galleryItems[index].imageUrl,
                             fit: BoxFit.cover,
-                            errorBuilder: (_, __, ___) => const Center(
+                            errorBuilder: (_, __, ___) => Center(
                               child: Icon(
                                 Icons.image_not_supported_outlined,
-                                color: Colors.white70,
+                                color: AppColors.textSecondary,
                               ),
                             ),
                           ),

@@ -10,7 +10,7 @@ abstract final class AppTheme {
 
       scaffoldBackgroundColor: AppColors.background,
 
-      colorScheme: const ColorScheme.dark(
+      colorScheme: ColorScheme.dark(
         primary: AppColors.primary,
         onPrimary: AppColors.black,
         secondary: AppColors.primaryLight,
@@ -22,7 +22,7 @@ abstract final class AppTheme {
       ),
 
       // App Bar
-      appBarTheme: const AppBarTheme(
+      appBarTheme: AppBarTheme(
         backgroundColor: AppColors.background,
         foregroundColor: AppColors.textPrimary,
         elevation: 0,
@@ -30,7 +30,7 @@ abstract final class AppTheme {
       ),
 
       // Text
-      textTheme: const TextTheme(
+      textTheme: TextTheme(
         bodyLarge: TextStyle(color: AppColors.textPrimary),
         bodyMedium: TextStyle(color: AppColors.textPrimary),
         bodySmall: TextStyle(color: AppColors.textSecondary),
@@ -40,7 +40,7 @@ abstract final class AppTheme {
       ),
 
       // Icons
-      iconTheme: const IconThemeData(color: AppColors.textPrimary),
+      iconTheme: IconThemeData(color: AppColors.textPrimary),
 
       // Cards
       cardTheme: CardThemeData(
@@ -48,7 +48,7 @@ abstract final class AppTheme {
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: const BorderSide(color: AppColors.border),
+          side: BorderSide(color: AppColors.border),
         ),
       ),
 
@@ -59,15 +59,15 @@ abstract final class AppTheme {
       inputDecorationTheme: InputDecorationTheme(
         filled: true,
         fillColor: AppColors.surface,
-        hintStyle: const TextStyle(color: AppColors.textSecondary),
-        labelStyle: const TextStyle(color: AppColors.textSecondary),
+        hintStyle: TextStyle(color: AppColors.textSecondary),
+        labelStyle: TextStyle(color: AppColors.textSecondary),
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.border),
         ),
         enabledBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide: const BorderSide(color: AppColors.border),
+          borderSide: BorderSide(color: AppColors.border),
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
@@ -76,13 +76,13 @@ abstract final class AppTheme {
       ),
 
       // Dialogs
-      dialogTheme: const DialogThemeData(
+      dialogTheme: DialogThemeData(
         backgroundColor: AppColors.surface,
         surfaceTintColor: Colors.transparent,
       ),
 
       // Bottom Sheets
-      bottomSheetTheme: const BottomSheetThemeData(
+      bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: AppColors.surface,
         surfaceTintColor: Colors.transparent,
       ),
@@ -101,8 +101,75 @@ abstract final class AppTheme {
     );
   }
 
-  // Light theme غير مستخدم حالياً
   static ThemeData get lightTheme {
-    return ThemeData.light();
+    const lightBackground = Color(0xFFF5F3ED);
+    const lightSurface = Color(0xFFFFFFFF);
+    const lightText = Color(0xFF202020);
+    const lightSecondaryText = Color(0xFF666666);
+
+    return ThemeData(
+      useMaterial3: true,
+      brightness: Brightness.light,
+      scaffoldBackgroundColor: lightBackground,
+      colorScheme: const ColorScheme.light(
+        primary: AppColors.primary,
+        onPrimary: AppColors.black,
+        secondary: AppColors.primaryLight,
+        onSecondary: AppColors.black,
+        surface: lightSurface,
+        onSurface: lightText,
+        error: AppColors.error,
+        onError: AppColors.white,
+      ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: lightBackground,
+        foregroundColor: lightText,
+        elevation: 0,
+      ),
+      textTheme: const TextTheme(
+        bodyLarge: TextStyle(color: lightText),
+        bodyMedium: TextStyle(color: lightText),
+        bodySmall: TextStyle(color: lightSecondaryText),
+        titleLarge: TextStyle(color: lightText),
+        titleMedium: TextStyle(color: lightText),
+        titleSmall: TextStyle(color: lightText),
+      ),
+      iconTheme: const IconThemeData(color: lightText),
+      cardTheme: CardThemeData(
+        color: lightSurface,
+        elevation: 0,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: const BorderSide(color: Color(0xFFD8D5CC)),
+        ),
+      ),
+      dividerColor: const Color(0xFFD8D5CC),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: lightSurface,
+        hintStyle: const TextStyle(color: lightSecondaryText),
+        labelStyle: const TextStyle(color: lightSecondaryText),
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFFD8D5CC)),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: Color(0xFFD8D5CC)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(12),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
+        ),
+      ),
+      dialogTheme: const DialogThemeData(
+        backgroundColor: lightSurface,
+        surfaceTintColor: Colors.transparent,
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: lightSurface,
+        surfaceTintColor: Colors.transparent,
+      ),
+    );
   }
 }

@@ -351,6 +351,18 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsLanguageAppearance => 'اللغة والمظهر';
 
   @override
+  String get settingsLanguage => 'اللغة';
+
+  @override
+  String get settingsAppearance => 'المظهر';
+
+  @override
+  String get appearanceDark => 'داكن';
+
+  @override
+  String get appearanceLight => 'فاتح';
+
+  @override
   String get settingsPrivacy => 'الخصوصية';
 
   @override

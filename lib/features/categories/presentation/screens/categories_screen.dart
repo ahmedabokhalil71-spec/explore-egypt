@@ -192,7 +192,7 @@ class _CategoriesViewState extends State<CategoriesView> {
 
   Widget _buildBottomNavigationBar(AppLocalizations l10n) {
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.surface,
         border: Border(top: BorderSide(color: AppColors.border)),
       ),
@@ -280,8 +280,8 @@ class _CategoryGridCard extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withValues(alpha: 0.15),
-                    Colors.black.withValues(alpha: 0.85),
+                    AppColors.background.withValues(alpha: 0.15),
+                    AppColors.background.withValues(alpha: 0.85),
                   ],
                 ),
               ),

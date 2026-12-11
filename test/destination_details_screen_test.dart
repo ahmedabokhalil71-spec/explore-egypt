@@ -1,3 +1,7 @@
+import 'package:explore_egypt/core/theme/app_colors.dart';
+import 'package:explore_egypt/core/theme/app_theme.dart';
+import 'package:explore_egypt/features/auth/presentation/screen/splachscreen.dart';
+import 'package:explore_egypt/core/settings/app_settings_scope.dart';
 import 'package:explore_egypt/features/details/presentation/screens/destination_details_screen.dart';
 import 'package:explore_egypt/features/details/presentation/screens/all_photo.dart';
 import 'package:explore_egypt/features/explore/presentation/screen/explore_destinations_screen.dart';
@@ -10,24 +14,93 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-Widget _appForLocale(Locale locale, {Widget? home}) {
+Widget _appForLocale(
+  Locale locale, {
+  Widget? home,
+  Future<void> Function(Locale locale)? onLocaleChange,
+  Future<void> Function(ThemeMode themeMode)? onThemeModeChange,
+  ThemeMode themeMode = ThemeMode.dark,
+}) {
+  AppColors.setLightMode(themeMode == ThemeMode.light);
   return ScreenUtilInit(
     designSize: const Size(375, 812),
-    builder: (context, child) => MaterialApp(
+    builder: (context, child) => AppSettingsScope(
       locale: locale,
-      supportedLocales: AppLocalizations.supportedLocales,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
-      home: home ?? const KarnakDetailsScreen(),
+      themeMode: themeMode,
+      onLocaleChange: onLocaleChange ?? (_) async {},
+      onThemeModeChange: onThemeModeChange ?? (_) async {},
+      child: MaterialApp(
+        locale: locale,
+        supportedLocales: AppLocalizations.supportedLocales,
+        theme: AppTheme.lightTheme,
+        darkTheme: AppTheme.darkTheme,
+        themeMode: themeMode,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+        ],
+        home: home ?? const KarnakDetailsScreen(),
+      ),
     ),
   );
 }
 
 void main() {
+  testWidgets('Light appearance reaches splash and home screens', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      _appForLocale(
+        const Locale('ar'),
+        home: SplashScreen(
+          splashDuration: Duration(days: 1),
+          onLocaleChange: (_) {},
+        ),
+        themeMode: ThemeMode.light,
+      ),
+    );
+    await tester.pump();
+
+    expect(AppColors.background, const Color(0xFFF5F3ED));
+    expect(
+      Theme.of(tester.element(find.byType(SplashScreen))).brightness,
+      Brightness.light,
+    );
+    final splash = tester.widget<Scaffold>(
+      find.descendant(
+        of: find.byType(SplashScreen),
+        matching: find.byType(Scaffold),
+      ),
+    );
+    expect(splash.backgroundColor, AppColors.background);
+
+    await tester.pumpWidget(
+      _appForLocale(
+        const Locale('ar'),
+        home: const HomeScreen(),
+        themeMode: ThemeMode.light,
+      ),
+    );
+    await tester.pump();
+
+    final home = tester.widget<Scaffold>(
+      find
+          .descendant(
+            of: find.byType(HomeScreen),
+            matching: find.byType(Scaffold),
+          )
+          .first,
+    );
+    expect(home.backgroundColor, AppColors.background);
+  });
+
   testWidgets('Karnak details follows the selected app locale', (tester) async {
     tester.view.physicalSize = const Size(360, 640);
     tester.view.devicePixelRatio = 1;
@@ -113,6 +186,49 @@ void main() {
     await tester.tap(find.byTooltip('رجوع'));
     await tester.pumpAndSettle();
     expect(find.byType(HomeScreen), findsOneWidget);
+  });
+
+  testWidgets('Account opens language and appearance settings from its menu', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(375, 812);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    Locale? selectedLocale;
+    ThemeMode? selectedThemeMode;
+    await tester.pumpWidget(
+      _appForLocale(
+        const Locale('ar'),
+        home: const HomeScreen(),
+        onLocaleChange: (locale) async => selectedLocale = locale,
+        onThemeModeChange: (themeMode) async => selectedThemeMode = themeMode,
+      ),
+    );
+    await tester.pump();
+
+    await tester.tap(find.text('حسابي'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('اللغة والمظهر'), findsOneWidget);
+    expect(find.text('الإشعارات'), findsOneWidget);
+    expect(find.text('الخصوصية'), findsOneWidget);
+
+    await tester.tap(find.text('اللغة والمظهر'));
+    await tester.pumpAndSettle();
+    expect(find.text('اللغة'), findsOneWidget);
+    expect(find.text('المظهر'), findsOneWidget);
+
+    await tester.tap(find.text('اللغة'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('الإنجليزية'));
+    await tester.pumpAndSettle();
+    expect(selectedLocale, const Locale('en'));
+
+    await tester.tap(find.byType(Switch));
+    await tester.pumpAndSettle();
+    expect(selectedThemeMode, ThemeMode.light);
   });
 
   testWidgets('Sharm opens in the same destination details layout', (

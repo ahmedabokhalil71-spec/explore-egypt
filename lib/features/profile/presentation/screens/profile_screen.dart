@@ -1,3 +1,4 @@
+import 'package:explore_egypt/core/settings/app_settings_scope.dart';
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -167,6 +168,160 @@ class SettingsView extends StatelessWidget {
   }
 }
 
+class LanguageAppearanceSettingsView extends StatelessWidget {
+  const LanguageAppearanceSettingsView({super.key});
+
+  Future<void> _selectLocale(
+    BuildContext dialogContext,
+    AppSettingsScope settings,
+    Locale locale,
+  ) async {
+    await settings.onLocaleChange(locale);
+    if (dialogContext.mounted) Navigator.of(dialogContext).pop();
+  }
+
+  void _showLanguagePicker(
+    BuildContext context,
+    AppLocalizations l10n,
+    AppSettingsScope settings,
+  ) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.languageScreenTitle),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _languageOption(
+              dialogContext,
+              l10n.languageArabic,
+              const Locale('ar'),
+              settings,
+            ),
+            _languageOption(
+              dialogContext,
+              l10n.languageEnglish,
+              const Locale('en'),
+              settings,
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _languageOption(
+    BuildContext dialogContext,
+    String label,
+    Locale locale,
+    AppSettingsScope settings,
+  ) {
+    final selected = settings.locale.languageCode == locale.languageCode;
+    return ListTile(
+      contentPadding: EdgeInsets.zero,
+      title: Text(label),
+      trailing: Icon(
+        selected ? Icons.radio_button_checked : Icons.radio_button_unchecked,
+        color: selected ? AppColors.primary : AppColors.textSecondary,
+      ),
+      onTap: () => _selectLocale(dialogContext, settings, locale),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    if (l10n == null) return const SizedBox.shrink();
+
+    final settings = AppSettingsScope.of(context);
+    final theme = Theme.of(context);
+
+    return Scaffold(
+      backgroundColor: theme.scaffoldBackgroundColor,
+      body: SafeArea(
+        child: Padding(
+          padding: EdgeInsets.symmetric(horizontal: 20.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              SizedBox(height: 16.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    l10n.settingsLanguageAppearance,
+                    style: theme.textTheme.headlineSmall?.copyWith(
+                      fontSize: 22.sp,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: l10n.backButton,
+                    onPressed: () => Navigator.of(context).maybePop(),
+                    icon: const Icon(Icons.arrow_forward),
+                  ),
+                ],
+              ),
+              SizedBox(height: 20.h),
+              Material(
+                color: theme.colorScheme.surface,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(18.r),
+                  side: BorderSide(color: theme.dividerColor),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: Column(
+                  children: [
+                    ListTile(
+                      leading: Icon(
+                        Icons.language_rounded,
+                        color: theme.colorScheme.primary,
+                      ),
+                      title: Text(l10n.settingsLanguage),
+                      subtitle: Text(
+                        settings.locale.languageCode == 'ar'
+                            ? l10n.languageArabic
+                            : l10n.languageEnglish,
+                      ),
+                      trailing: Icon(
+                        Icons.chevron_left_rounded,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      onTap: () => _showLanguagePicker(context, l10n, settings),
+                    ),
+                    Divider(
+                      height: 1,
+                      indent: 16.w,
+                      endIndent: 16.w,
+                      color: theme.dividerColor,
+                    ),
+                    SwitchListTile(
+                      secondary: Icon(
+                        Icons.palette_outlined,
+                        color: theme.colorScheme.primary,
+                      ),
+                      title: Text(l10n.settingsAppearance),
+                      subtitle: Text(
+                        settings.themeMode == ThemeMode.dark
+                            ? l10n.appearanceDark
+                            : l10n.appearanceLight,
+                      ),
+                      value: settings.themeMode == ThemeMode.dark,
+                      onChanged: (isDark) => settings.onThemeModeChange(
+                        isDark ? ThemeMode.dark : ThemeMode.light,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
 class _ProfileSummaryCard extends StatelessWidget {
   final String name;
   final String email;
@@ -232,7 +387,7 @@ class _ProfileSummaryCard extends StatelessWidget {
             Container(
               width: 44.r,
               height: 44.r,
-              decoration: BoxDecoration(
+              decoration: const BoxDecoration(
                 color: AppColors.primary,
                 shape: BoxShape.circle,
               ),

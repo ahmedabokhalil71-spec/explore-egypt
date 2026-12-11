@@ -1,4 +1,5 @@
 import 'package:explore_egypt/core/theme/app_colors.dart';
+import 'package:explore_egypt/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -13,9 +14,9 @@ class FavoritesApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'المفضلة - AR 25',
-      theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: AppColors.background,
-      ),
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: AppColors.isLightMode ? ThemeMode.light : ThemeMode.dark,
       home: const Directionality(
         textDirection: TextDirection.rtl,
         child: FavoritesScreen(),
@@ -77,9 +78,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
     ),
   ];
 
-  static const Color goldColor = Color(0xFFD4AF37);
-  static const Color itemCardBg = Color(0xFF1E222B);
-  static const Color itemBorderColor = Color(0xFF2A2F3A);
+  static const Color goldColor = AppColors.primary;
 
   void _toggleFavorite(FavoriteItem item) {
     setState(() {
@@ -112,21 +111,21 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                         width: 36,
                         height: 36,
                       ),
-                      icon: const Icon(
+                      icon: Icon(
                         Icons.arrow_forward,
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                         size: 18,
                       ),
                       style: IconButton.styleFrom(
-                        backgroundColor: const Color(0xFF222731),
-                        shape: const CircleBorder(
-                          side: BorderSide(color: Color(0xFF323846)),
+                        backgroundColor: AppColors.surfaceElevated,
+                        shape: CircleBorder(
+                          side: BorderSide(color: AppColors.border),
                         ),
                       ),
                     ),
                     const SizedBox(width: 8),
                     // العنوان الرئيسي والفرعي
-                    const Expanded(
+                    Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -135,7 +134,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             style: TextStyle(
                               fontSize: 24,
                               fontWeight: FontWeight.bold,
-                              color: Colors.white,
+                              color: AppColors.textPrimary,
                             ),
                           ),
                           SizedBox(height: 4),
@@ -143,7 +142,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                             'الأماكن والرحلات المحفوظة في مصر',
                             style: TextStyle(
                               fontSize: 12,
-                              color: Color(0xFF8B92A2),
+                              color: AppColors.textSecondary,
                             ),
                           ),
                         ],
@@ -158,15 +157,15 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                           ),
                         );
                       },
-                      child: const Padding(
-                        padding: EdgeInsets.only(top: 6, left: 6),
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 6, left: 6),
                         child: Text(
                           'حالة فارغة',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
                             fontSize: 11.5,
-                            color: Color(0xFF8B92A2),
+                            color: AppColors.textSecondary,
                             fontWeight: FontWeight.w500,
                           ),
                         ),
@@ -182,12 +181,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                   height: 50,
                   padding: const EdgeInsets.all(5),
                   decoration: BoxDecoration(
-                    color: const Color(0xFF1E222B),
+                    color: AppColors.surface,
                     borderRadius: BorderRadius.circular(16),
-                    border: Border.all(
-                      color: const Color(0xFF2A2F3A),
-                      width: 0.8,
-                    ),
+                    border: Border.all(color: AppColors.border, width: 0.8),
                   ),
                   child: Row(
                     children: [
@@ -209,8 +205,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
                                 color: _selectedTab == 0
-                                    ? const Color(0xFF161920)
-                                    : const Color(0xFF8B92A2),
+                                    ? AppColors.black
+                                    : AppColors.textSecondary,
                               ),
                             ),
                           ),
@@ -234,8 +230,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                 fontSize: 13,
                                 fontWeight: FontWeight.bold,
                                 color: _selectedTab == 1
-                                    ? const Color(0xFF161920)
-                                    : const Color(0xFF8B92A2),
+                                    ? AppColors.black
+                                    : AppColors.textSecondary,
                               ),
                             ),
                           ),
@@ -249,12 +245,12 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
 
                 // 3. قائمة العناصر المفضلة
                 if (currentList.isEmpty)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 80),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 80),
                     child: Center(
                       child: Text(
                         'لا توجد عناصر محفوظة حالياً',
-                        style: TextStyle(color: Color(0xFF8B92A2)),
+                        style: TextStyle(color: AppColors.textSecondary),
                       ),
                     ),
                   )
@@ -269,9 +265,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                         margin: const EdgeInsets.only(bottom: 14),
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: itemCardBg,
+                          color: AppColors.surface,
                           borderRadius: BorderRadius.circular(20),
-                          border: Border.all(color: itemBorderColor, width: 1),
+                          border: Border.all(color: AppColors.border, width: 1),
                         ),
                         child: Row(
                           children: [
@@ -281,8 +277,8 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                               child: Container(
                                 width: 38,
                                 height: 38,
-                                decoration: const BoxDecoration(
-                                  color: Color(0xFF161920),
+                                decoration: BoxDecoration(
+                                  color: AppColors.surfaceElevated,
                                   shape: BoxShape.circle,
                                 ),
                                 child: Icon(
@@ -291,7 +287,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                       : Icons.favorite_border,
                                   color: item.isFavorite
                                       ? goldColor
-                                      : const Color(0xFF8B92A2),
+                                      : AppColors.textSecondary,
                                   size: 18,
                                 ),
                               ),
@@ -306,18 +302,18 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                 children: [
                                   Text(
                                     item.title,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 14.5,
                                       fontWeight: FontWeight.bold,
-                                      color: Colors.white,
+                                      color: AppColors.textPrimary,
                                     ),
                                   ),
                                   const SizedBox(height: 3),
                                   Text(
                                     item.location,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 11.5,
-                                      color: Color(0xFF8B92A2),
+                                      color: AppColors.textSecondary,
                                     ),
                                   ),
                                   const SizedBox(height: 4),
@@ -331,7 +327,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                                       const SizedBox(width: 4),
                                       Text(
                                         item.rating.toString(),
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontSize: 11.5,
                                           fontWeight: FontWeight.bold,
                                           color: goldColor,
@@ -352,7 +348,7 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                               decoration: BoxDecoration(
                                 borderRadius: BorderRadius.circular(14),
                                 border: Border.all(
-                                  color: const Color(0xFF2A2F3A),
+                                  color: AppColors.border,
                                   width: 0.8,
                                 ),
                               ),
@@ -360,9 +356,9 @@ class _FavoritesScreenState extends State<FavoritesScreen> {
                               child: Image.network(
                                 item.imageUrl,
                                 fit: BoxFit.cover,
-                                errorBuilder: (_, __, ___) => const Icon(
+                                errorBuilder: (_, __, ___) => Icon(
                                   Icons.image,
-                                  color: Color(0xFF2A2F3A),
+                                  color: AppColors.textSecondary,
                                 ),
                               ),
                             ),

@@ -1,4 +1,5 @@
 import 'package:explore_egypt/core/theme/app_colors.dart';
+
 import 'package:explore_egypt/features/categories/presentation/screens/categories_screen.dart';
 import 'package:explore_egypt/features/details/presentation/screens/destination_details_screen.dart';
 import 'package:explore_egypt/features/favorites/presentation/screens/favorites_screen.dart';
@@ -221,12 +222,17 @@ class _HomeScreenState extends State<HomeScreen> {
         return SettingsView(
           onBack: () => setState(() => _selectedNavIndex = 0),
           onItemTap: (type) {
-            ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(
-                content: Text(l10n.settingsTitle),
-                behavior: SnackBarBehavior.floating,
-              ),
-            );
+            if (type == SettingsSectionType.languageAndAppearance) {
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const LanguageAppearanceSettingsView(),
+                ),
+              );
+              return;
+            }
+
+            ScaffoldMessenger.of(context)
+                .showSnackBar(SnackBar(content: Text(l10n.settingsTitle)));
           },
           onLogout: () => setState(() => _selectedNavIndex = 0),
         );
@@ -405,7 +411,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: Container(
                   width: 7.r,
                   height: 7.r,
-                  decoration: const BoxDecoration(
+                  decoration: BoxDecoration(
                     color: AppColors.primary,
                     shape: BoxShape.circle,
                   ),
@@ -443,7 +449,7 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14.r),
-                borderSide: const BorderSide(color: AppColors.border),
+                borderSide: BorderSide(color: AppColors.border),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14.r),
@@ -535,8 +541,8 @@ class _HomeScreenState extends State<HomeScreen> {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  AppColors.black.withValues(alpha: 0.1),
-                  AppColors.black.withValues(alpha: 0.85),
+                  AppColors.background.withValues(alpha: 0.1),
+                  AppColors.background.withValues(alpha: 0.85),
                 ],
               ),
             ),
@@ -852,7 +858,7 @@ class _HomeScreenState extends State<HomeScreen> {
     ];
 
     return Container(
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.surface,
         border: Border(top: BorderSide(color: AppColors.border)),
       ),
@@ -1001,7 +1007,7 @@ class _ExploreTabBodyState extends State<_ExploreTabBody> {
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14.r),
-                borderSide: const BorderSide(color: AppColors.border),
+                borderSide: BorderSide(color: AppColors.border),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14.r),

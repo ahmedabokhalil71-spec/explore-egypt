@@ -358,8 +358,8 @@ class _SearchResultCard extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withValues(alpha: 0.1),
-                    Colors.black.withValues(alpha: 0.88),
+                    AppColors.background.withValues(alpha: 0.1),
+                    AppColors.background.withValues(alpha: 0.88),
                   ],
                 ),
               ),

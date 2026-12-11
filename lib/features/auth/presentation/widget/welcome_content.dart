@@ -85,7 +85,7 @@ class WelcomeContent extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 backgroundColor: AppColors.surfaceElevated,
                 foregroundColor: AppColors.textPrimary,
-                side: const BorderSide(color: AppColors.border, width: 1),
+                side: BorderSide(color: AppColors.border, width: 1),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),

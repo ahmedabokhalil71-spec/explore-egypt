@@ -107,7 +107,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                               errorBuilder: (context, error, stackTrace) {
                                 debugPrint('Onboarding image error: $error');
 
-                                return const Center(
+                                return Center(
                                   child: Icon(
                                     Icons.image_not_supported_outlined,
                                     color: AppColors.textSecondary,
@@ -193,7 +193,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               onPressed: _onGetStarted,
               style: OutlinedButton.styleFrom(
                 backgroundColor: AppColors.surface,
-                side: const BorderSide(color: AppColors.border),
+                side: BorderSide(color: AppColors.border),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16.r),
                 ),

@@ -1,4 +1,5 @@
 import 'package:explore_egypt/core/theme/app_colors.dart';
+import 'package:explore_egypt/core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 
 void main() {
@@ -13,9 +14,9 @@ class NotificationsApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'الإشعارات - AR 18',
-      theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: AppColors.background,
-      ),
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: AppColors.isLightMode ? ThemeMode.light : ThemeMode.dark,
       home: const Directionality(
         textDirection: TextDirection.rtl,
         child: NotificationsScreen(),
@@ -96,10 +97,11 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
   ];
 
   static const Color goldColor = Color(0xFFD4AF37);
-  static const Color unreadCardBg = Color(0xFF211E16);
-  static const Color readCardBg = Color(0xFF1B1F27);
-  static const Color unreadBorderColor = Color(0xFF9C7D2B);
-  static const Color readBorderColor = Color(0xFF2C323E);
+  static Color get unreadCardBg => AppColors.primary.withValues(alpha: 0.12);
+  static Color get readCardBg => AppColors.surface;
+  static Color get unreadBorderColor =>
+      AppColors.primary.withValues(alpha: 0.65);
+  static Color get readBorderColor => AppColors.border;
 
   void _markAllAsRead() {
     setState(() {
@@ -143,10 +145,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
           padding: const EdgeInsets.only(bottom: 10),
           child: Text(
             heading,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 12.5,
               fontWeight: FontWeight.w700,
-              color: Color(0xFFB8BECD),
+              color: AppColors.textSecondary,
             ),
           ),
         ),
@@ -183,18 +185,18 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
               decoration: BoxDecoration(
                 color: unread
                     ? goldColor.withOpacity(0.16)
-                    : const Color(0xFF262C38),
+                    : AppColors.surfaceElevated,
                 shape: BoxShape.circle,
                 border: Border.all(
                   color: unread
                       ? goldColor.withOpacity(0.45)
-                      : const Color(0xFF343B4B),
+                      : AppColors.border,
                 ),
               ),
               child: Icon(
                 _getIcon(item.iconType),
                 size: 18,
-                color: unread ? goldColor : const Color(0xFF9EA6B8),
+                color: unread ? goldColor : AppColors.textSecondary,
               ),
             ),
 
@@ -210,10 +212,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       Expanded(
                         child: Text(
                           item.title,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 14,
                             fontWeight: FontWeight.bold,
-                            color: Colors.white,
+                            color: AppColors.textPrimary,
                           ),
                         ),
                       ),
@@ -232,10 +234,10 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                   const SizedBox(height: 5),
                   Text(
                     item.body,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       height: 1.45,
-                      color: Color(0xFFD0D5E0),
+                      color: AppColors.textSecondary,
                     ),
                   ),
                   const SizedBox(height: 6),
@@ -245,8 +247,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       fontSize: 11,
                       fontWeight: FontWeight.w500,
                       color: unread
-                          ? const Color(0xFFBBA052)
-                          : const Color(0xFF8B92A2),
+                          ? AppColors.primaryLight
+                          : AppColors.textSecondary,
                     ),
                   ),
                 ],
@@ -278,8 +280,8 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         child: InkWell(
                           onTap: _markAllAsRead,
                           borderRadius: BorderRadius.circular(8),
-                          child: const Padding(
-                            padding: EdgeInsets.symmetric(
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
                               horizontal: 6,
                               vertical: 4,
                             ),
@@ -290,7 +292,7 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                               style: TextStyle(
                                 fontSize: 12,
                                 fontWeight: FontWeight.w600,
-                                color: goldColor,
+                                color: AppColors.primary,
                               ),
                             ),
                           ),
@@ -298,12 +300,12 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                       ),
                     ),
                     const SizedBox(width: 8),
-                    const Text(
+                    Text(
                       'الإشعارات',
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: AppColors.textPrimary,
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -318,14 +320,14 @@ class _NotificationsScreenState extends State<NotificationsScreen> {
                         width: 36,
                         height: 36,
                         decoration: BoxDecoration(
-                          color: const Color(0xFF222731),
+                          color: AppColors.surfaceElevated,
                           shape: BoxShape.circle,
-                          border: Border.all(color: const Color(0xFF323846)),
+                          border: Border.all(color: AppColors.border),
                         ),
-                        child: const Icon(
+                        child: Icon(
                           Icons.arrow_forward,
                           size: 18,
-                          color: Colors.white,
+                          color: AppColors.textPrimary,
                         ),
                       ),
                     ),

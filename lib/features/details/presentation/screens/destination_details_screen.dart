@@ -146,7 +146,7 @@ class _DestinationDetailsScreenState extends State<DestinationDetailsScreen> {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: [
-                  AppColors.black.withValues(alpha: 0.35),
+                  AppColors.background.withValues(alpha: 0.35),
                   Colors.transparent,
                   AppColors.background.withValues(alpha: 0.8),
                   AppColors.background,
@@ -181,7 +181,7 @@ class _DestinationDetailsScreenState extends State<DestinationDetailsScreen> {
             bottom: 14,
             end: 16,
             child: Material(
-              color: AppColors.black.withValues(alpha: 0.65),
+              color: AppColors.surface.withValues(alpha: 0.92),
               borderRadius: BorderRadius.circular(10.r),
               child: InkWell(
                 onTap: onPhotoTap,
@@ -193,9 +193,7 @@ class _DestinationDetailsScreenState extends State<DestinationDetailsScreen> {
                   ),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(10.r),
-                    border: Border.all(
-                      color: AppColors.white.withValues(alpha: 0.12),
-                    ),
+                    border: Border.all(color: AppColors.border),
                   ),
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -370,7 +368,7 @@ class _DestinationDetailsScreenState extends State<DestinationDetailsScreen> {
     return Container(
       width: double.infinity,
       padding: EdgeInsets.fromLTRB(18.w, 12.h, 18.w, 12.h),
-      decoration: const BoxDecoration(
+      decoration: BoxDecoration(
         color: AppColors.background,
         border: Border(top: BorderSide(color: AppColors.border)),
       ),
@@ -396,7 +394,7 @@ class _DestinationDetailsScreenState extends State<DestinationDetailsScreen> {
               ),
               style: OutlinedButton.styleFrom(
                 backgroundColor: AppColors.surface,
-                side: const BorderSide(color: AppColors.border),
+                side: BorderSide(color: AppColors.border),
                 padding: EdgeInsets.symmetric(vertical: 14.h, horizontal: 8.w),
                 shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(14.r),
@@ -446,8 +444,8 @@ class _CircleButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.black.withValues(alpha: 0.55),
-      shape: const CircleBorder(side: BorderSide(color: AppColors.border)),
+      color: AppColors.surface.withValues(alpha: 0.92),
+      shape: CircleBorder(side: BorderSide(color: AppColors.border)),
       child: IconButton(
         tooltip: tooltip,
         onPressed: onPressed,
