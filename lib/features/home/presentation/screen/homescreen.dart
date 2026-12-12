@@ -3,9 +3,11 @@ import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/features/categories/presentation/screens/categories_screen.dart';
 import 'package:explore_egypt/features/details/presentation/screens/destination_details_screen.dart';
 import 'package:explore_egypt/features/favorites/presentation/screens/favorites_screen.dart';
+import 'package:explore_egypt/features/map/presentation/screens/map_screen.dart';
 import 'package:explore_egypt/features/notifaction/presentation/screens/notifaction.dart';
 import 'package:explore_egypt/features/profile/presentation/screens/profile_screen.dart';
 import 'package:explore_egypt/features/recommended/presentation/screens/recommended_screeen.dart';
+import 'package:explore_egypt/features/video/presentation/screens/video_library_screen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -217,7 +219,7 @@ class _HomeScreenState extends State<HomeScreen> {
           },
         );
       case 2:
-        return _buildPlaceholderBody(l10n.mapPlaceholder);
+        return const MapScreen();
       case 3:
         return SettingsView(
           onBack: () => setState(() => _selectedNavIndex = 0),
@@ -363,6 +365,18 @@ class _HomeScreenState extends State<HomeScreen> {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
+            _buildHeaderActionButton(
+              icon: Icons.play_circle_outline_rounded,
+              tooltip: 'مكتبة الفيديو',
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const VideoLibraryScreen(),
+                  ),
+                );
+              },
+            ),
+            SizedBox(width: 8.w),
             _buildHeaderActionButton(
               icon: Icons.notifications_none_rounded,
               tooltip: l10n.settingsNotifications,
