@@ -1,4 +1,3 @@
-// lib/features/home/presentation/widgets/home_search_row.dart
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -10,6 +9,7 @@ class HomeSearchRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
     return Row(
@@ -36,7 +36,7 @@ class HomeSearchRow extends StatelessWidget {
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14.r),
-                borderSide: const BorderSide(color: AppColors.white),
+                borderSide: BorderSide(color: AppColors.border),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(14.r),

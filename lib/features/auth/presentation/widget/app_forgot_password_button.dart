@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/features/auth/presentation/screen/forgotpasswordscreen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';

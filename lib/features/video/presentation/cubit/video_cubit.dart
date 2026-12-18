@@ -1,3 +1,4 @@
+import 'package:explore_egypt/core/constants/app_images.dart';
 import 'package:explore_egypt/features/video/domain/entities/video_item.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -60,8 +61,7 @@ class VideoCubit extends Cubit<VideoState> {
       duration: '12:45',
       category: VideoCategory.documentaries,
       categoryLabel: 'وثائقي',
-      thumbnailUrl:
-          'https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=600&q=80',
+      thumbnailUrl: AppImages.pyramids,
       viewsCount: '245 ألف مشاهدة • منذ أسبوعين',
       guideName: 'استكشف مصر الرسمي',
     ),
@@ -74,8 +74,7 @@ class VideoCubit extends Cubit<VideoState> {
       duration: '08:20',
       category: VideoCategory.historicalTrips,
       categoryLabel: 'رحلات تاريخية',
-      thumbnailUrl:
-          'https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=600&q=80',
+      thumbnailUrl: AppImages.karnak,
       viewsCount: '128 ألف مشاهدة • منذ شهر',
       guideName: 'د. سليم حسن',
       isYoutube: true,
@@ -89,8 +88,7 @@ class VideoCubit extends Cubit<VideoState> {
       duration: '10:15',
       category: VideoCategory.nile,
       categoryLabel: 'النيل',
-      thumbnailUrl:
-          'https://images.unsplash.com/photo-1539768942893-daf53e448371?auto=format&fit=crop&w=600&q=80',
+      thumbnailUrl: AppImages.nile,
       viewsCount: '94 ألف مشاهدة • منذ 3 أسابيع',
       guideName: 'رحالة النيل',
     ),
@@ -103,8 +101,7 @@ class VideoCubit extends Cubit<VideoState> {
       duration: '15:30',
       category: VideoCategory.documentaries,
       categoryLabel: 'وثائقي',
-      thumbnailUrl:
-          'https://images.unsplash.com/photo-1572252009286-268acec5ca0a?auto=format&fit=crop&w=600&q=80',
+      thumbnailUrl: AppImages.museum,
       viewsCount: '310 ألف مشاهدة • منذ 5 أيام',
       guideName: 'استكشف مصر الرسمي',
       isYoutube: true,

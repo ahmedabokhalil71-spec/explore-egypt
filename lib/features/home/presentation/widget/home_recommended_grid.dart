@@ -1,3 +1,4 @@
+import 'package:explore_egypt/core/constants/app_images.dart';
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/features/details/presentation/screens/destination_details_screen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
@@ -6,11 +7,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeRecommendedGrid extends StatelessWidget {
   const HomeRecommendedGrid({super.key});
-
-  static const String _karnakImageUrl =
-      'https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=800&q=80';
-  static const String _siwaImageUrl =
-      'https://images.unsplash.com/photo-1572252009286-268f99a37406?auto=format&fit=crop&w=800&q=80';
 
   void _openDestinationDetails(
     BuildContext context, {
@@ -24,13 +20,7 @@ class HomeRecommendedGrid extends StatelessWidget {
       MaterialPageRoute<void>(
         builder: (_) => destinationId == 'karnak'
             ? const KarnakDetailsScreen()
-            : DestinationDetailsScreen(
-                destinationId: destinationId,
-                title: title,
-                location: subtitle,
-                rating: rating,
-                imageUrl: imageUrl,
-              ),
+            : DestinationDetailsScreen(),
       ),
     );
   }
@@ -49,7 +39,7 @@ class HomeRecommendedGrid extends StatelessWidget {
               title: l10n.destKarnakTitle,
               subtitle: l10n.destKarnakLocation,
               rating: '4.9',
-              imageUrl: _karnakImageUrl,
+              imageUrl: AppImages.karnak,
               destinationId: 'karnak',
             ),
             child: Container(
@@ -66,19 +56,10 @@ class HomeRecommendedGrid extends StatelessWidget {
                   SizedBox(
                     height: 92.h,
                     width: double.infinity,
-                    child: Image.network(
-                      _karnakImageUrl,
+                    child: Image.asset(
+                      AppImages.karnak,
                       fit: BoxFit.cover,
-                      loadingBuilder: (context, child, progress) {
-                        if (progress == null) return child;
-                        return const Center(
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: AppColors.primary,
-                          ),
-                        );
-                      },
-                      errorBuilder: (_, __, ___) => Container(
+                      errorBuilder: (_, _, _) => Container(
                         color: AppColors.surfaceElevated,
                         alignment: Alignment.center,
                         child: Icon(
@@ -151,7 +132,7 @@ class HomeRecommendedGrid extends StatelessWidget {
               title: l10n.siwaOasis,
               subtitle: l10n.matrouh,
               rating: '4.8',
-              imageUrl: _siwaImageUrl,
+              imageUrl: AppImages.siwa,
               destinationId: 'siwa',
             ),
             child: Container(
@@ -167,19 +148,10 @@ class HomeRecommendedGrid extends StatelessWidget {
                   SizedBox(
                     height: 92.h,
                     width: double.infinity,
-                    child: Image.network(
-                      _siwaImageUrl,
+                    child: Image.asset(
+                      AppImages.siwa,
                       fit: BoxFit.cover,
-                      loadingBuilder: (context, child, progress) {
-                        if (progress == null) return child;
-                        return const Center(
-                          child: CircularProgressIndicator(
-                            strokeWidth: 2,
-                            color: AppColors.primary,
-                          ),
-                        );
-                      },
-                      errorBuilder: (_, __, ___) => Container(
+                      errorBuilder: (_, _, _) => Container(
                         color: AppColors.surfaceElevated,
                         alignment: Alignment.center,
                         child: Icon(

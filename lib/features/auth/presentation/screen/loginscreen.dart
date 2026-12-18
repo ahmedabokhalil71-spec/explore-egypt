@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/features/auth/presentation/widget/app_auth_footer.dart';
 import 'package:explore_egypt/features/auth/presentation/widget/app_email_field.dart';
 import 'package:explore_egypt/features/auth/presentation/widget/app_forgot_password_button.dart';
@@ -14,18 +15,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
-class LoginScreen extends StatelessWidget {
-  LoginScreen({super.key});
+class LoginScreen extends StatefulWidget {
+  const LoginScreen({super.key});
 
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Scaffold(
+      backgroundColor: AppColors.background,
       appBar: const ExploreEgyptAppBar(),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          padding: EdgeInsetsDirectional.symmetric(horizontal: 24.w),
           child: Form(
             key: _formKey,
             child: Column(
@@ -36,23 +44,18 @@ class LoginScreen extends StatelessWidget {
                 Gap(8.h),
                 const AppTextSubtitle(),
                 Gap(32.h),
-                // Email Field
                 const AppTextLabel(),
                 Gap(8.h),
-                AppEmailField(),
+                const AppEmailField(),
                 Gap(20.h),
-                // Password Field
                 const AppTextPasswordLabel(),
                 Gap(8.h),
-                AppPasswordField(),
+                const AppPasswordField(),
                 Gap(12.h),
-                // Forgot Password
-                AppForgotPasswordButton(),
+                const AppForgotPasswordButton(),
                 Gap(28.h),
-                // Gold Gradient Login Button
-                AppPrimaryButton(),
+                const AppPrimaryButton(),
                 Gap(100.h),
-                // Create Account Link
                 const AppAuthFooter(),
                 Gap(24.h),
               ],

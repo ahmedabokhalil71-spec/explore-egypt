@@ -1,11 +1,13 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppPasswordField extends StatefulWidget {
-  AppPasswordField({super.key});
-  final TextEditingController controller = TextEditingController();
+  const AppPasswordField({super.key});
+
   @override
   State<AppPasswordField> createState() => _AppPasswordFieldState();
 }
@@ -19,13 +21,15 @@ class _AppPasswordFieldState extends State<AppPasswordField> {
     final textTheme = Theme.of(context).textTheme;
 
     return TextFormField(
-      controller: widget.controller,
       obscureText: _obscurePassword,
       style: textTheme.bodyLarge?.copyWith(fontSize: 14.sp),
       decoration: InputDecoration(
         hintText: l10n.passwordHint,
         hintStyle: textTheme.bodySmall?.copyWith(fontSize: 13.sp),
-        contentPadding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 15.h),
+        contentPadding: EdgeInsetsDirectional.symmetric(
+          horizontal: 16.w,
+          vertical: 15.h,
+        ),
         prefixIcon: Icon(
           Icons.lock_outline_rounded,
           color: AppColors.textSecondary,

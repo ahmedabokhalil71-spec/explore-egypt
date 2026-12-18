@@ -1,14 +1,13 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:explore_egypt/core/theme/app_colors.dart';
+import 'package:explore_egypt/features/auth/presentation/screen/registerscreen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppConfirmPasswordField extends StatefulWidget {
-  final TextEditingController? passwordController;
-
-  const AppConfirmPasswordField({super.key, this.passwordController});
+  const AppConfirmPasswordField({super.key});
 
   @override
   State<AppConfirmPasswordField> createState() =>
@@ -20,13 +19,16 @@ class _AppConfirmPasswordFieldState extends State<AppConfirmPasswordField> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+    final passwordController = RegisterScope.maybeOf(
+      context,
+    )?.passwordController;
 
     return TextFormField(
       obscureText: _isConfirmPasswordHidden,
       validator: (value) {
-        if (widget.passwordController != null &&
-            value != widget.passwordController!.text) {
+        if (passwordController != null && value != passwordController.text) {
           return l10n.passwordMismatch;
         }
         if (value == null || value.isEmpty) {

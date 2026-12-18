@@ -25,6 +25,7 @@ class _AppRegisterTermsCheckboxState extends State<AppRegisterTermsCheckbox> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
     return InkWell(

@@ -28,11 +28,7 @@ class HomeSectionHeader extends StatelessWidget {
           onTap: () {
             Navigator.of(context).push(
               MaterialPageRoute<void>(
-                builder: (_) => SearchResultsView(
-                  query: l10n.editorsPick,
-                  onBack: () => Navigator.of(context).maybePop(),
-                  onDestinationTap: (_) {},
-                ),
+                builder: (_) => const RecommendedScreen(),
               ),
             );
           },

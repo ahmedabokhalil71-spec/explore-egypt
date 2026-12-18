@@ -1,11 +1,12 @@
+// ignore_for_file: deprecated_member_use
+
+import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/features/auth/presentation/screen/loginscreen.dart';
 import 'package:explore_egypt/features/auth/presentation/screen/registerscreen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-
-import '../../../../core/theme/app_colors.dart';
+import 'package:gap/gap.dart';
 
 class WelcomeContent extends StatelessWidget {
   const WelcomeContent({super.key});
@@ -16,7 +17,7 @@ class WelcomeContent extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 24.0),
+      padding: EdgeInsetsDirectional.symmetric(horizontal: 24.w),
       child: Column(
         children: [
           Text(
@@ -24,33 +25,31 @@ class WelcomeContent extends StatelessWidget {
             textAlign: TextAlign.center,
             style: textTheme.titleLarge?.copyWith(
               color: AppColors.textPrimary,
-              fontSize: 28,
+              fontSize: 28.sp,
               fontWeight: FontWeight.bold,
-              fontFamily: 'Georgia',
+              fontFamily: 'Serif',
               letterSpacing: 0.3,
             ),
           ),
-          const SizedBox(height: 12),
-
+          Gap(12.h),
           Text(
             l10n.welcomeDescription,
             textAlign: TextAlign.center,
             style: textTheme.bodySmall?.copyWith(
               color: AppColors.textSecondary,
-              fontSize: 13.5,
+              fontSize: 13.5.sp,
               height: 1.5,
             ),
           ),
-          const SizedBox(height: 32),
-
+          Gap(32.h),
           SizedBox(
             width: double.infinity,
-            height: 52,
+            height: 52.h,
             child: ElevatedButton(
               onPressed: () {
                 Navigator.pushReplacement(
                   context,
-                  MaterialPageRoute(builder: (context) => LoginScreen()),
+                  MaterialPageRoute(builder: (context) => const LoginScreen()),
                 );
               },
               style: ElevatedButton.styleFrom(
@@ -58,28 +57,26 @@ class WelcomeContent extends StatelessWidget {
                 foregroundColor: AppColors.black,
                 elevation: 0,
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(14.r),
                 ),
               ),
               child: Text(
                 l10n.login,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
               ),
             ),
           ),
-          const SizedBox(height: 14),
-
+          Gap(14.h),
           SizedBox(
             width: double.infinity,
-            height: 52,
+            height: 52.h,
             child: OutlinedButton(
               onPressed: () {
                 Navigator.push(
                   context,
-                  MaterialPageRoute(builder: (context) => RegisterScreen()),
+                  MaterialPageRoute(
+                    builder: (context) => const RegisterScreen(),
+                  ),
                 );
               },
               style: OutlinedButton.styleFrom(
@@ -87,20 +84,16 @@ class WelcomeContent extends StatelessWidget {
                 foregroundColor: AppColors.textPrimary,
                 side: BorderSide(color: AppColors.border, width: 1),
                 shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(14.r),
                 ),
               ),
               child: Text(
                 l10n.createAccount,
-                style: const TextStyle(
-                  fontSize: 15,
-                  fontWeight: FontWeight.w600,
-                ),
+                style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w600),
               ),
             ),
           ),
-          const SizedBox(height: 24),
-          Gap(16.h),
+          Gap(40.h),
         ],
       ),
     );

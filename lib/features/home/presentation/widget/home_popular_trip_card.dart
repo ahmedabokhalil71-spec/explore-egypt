@@ -1,3 +1,4 @@
+import 'package:explore_egypt/core/constants/app_images.dart';
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -5,9 +6,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomePopularTripCard extends StatelessWidget {
   const HomePopularTripCard({super.key});
-
-  static const String _popularTripImageUrl =
-      'https://images.unsplash.com/photo-1572252009286-268f99a37406?auto=format&fit=crop&w=600&q=80';
 
   @override
   Widget build(BuildContext context) {
@@ -28,19 +26,10 @@ class HomePopularTripCard extends StatelessWidget {
             child: SizedBox(
               width: 72.r,
               height: 68.r,
-              child: Image.network(
-                _popularTripImageUrl,
+              child: Image.asset(
+                AppImages.nile,
                 fit: BoxFit.cover,
-                loadingBuilder: (context, child, progress) {
-                  if (progress == null) return child;
-                  return const Center(
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      color: AppColors.primary,
-                    ),
-                  );
-                },
-                errorBuilder: (_, __, ___) => Container(
+                errorBuilder: (_, _, _) => Container(
                   color: AppColors.surfaceElevated,
                   alignment: Alignment.center,
                   child: Icon(

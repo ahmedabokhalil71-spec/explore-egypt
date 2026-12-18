@@ -1,6 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:explore_egypt/core/theme/app_colors.dart';
+import 'package:explore_egypt/features/auth/presentation/screen/registerscreen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,9 +19,14 @@ class _AppRegisterPasswordFieldState extends State<AppRegisterPasswordField> {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
+    final passwordController = RegisterScope.maybeOf(
+      context,
+    )?.passwordController;
 
     return TextFormField(
+      controller: passwordController,
       obscureText: _isPasswordHidden,
       validator: (value) {
         if (value == null || value.length < 6) {

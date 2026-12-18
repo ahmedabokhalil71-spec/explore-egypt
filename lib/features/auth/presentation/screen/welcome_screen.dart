@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/features/auth/presentation/widget/explore_egypt_header_image.dart';
 import 'package:explore_egypt/features/auth/presentation/widget/explore_egypt_logo.dart';
@@ -11,19 +13,17 @@ class WelcomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     return Scaffold(
       backgroundColor: AppColors.background,
       body: SafeArea(
         child: Column(
           children: [
             Gap(24.h),
-            // 1. الشعار العلوي (أيقونة الهرم + EXPLORE EGYPT)
             const ExploreEgyptLogo(),
             const Spacer(flex: 1),
-            // 2. صورة المعبد مع تدرج لوني مندمج مع AppColors.background
             const ExploreEgyptHeaderImage(),
             const Spacer(flex: 1),
-            // 3. النصوص والأزرار السفلية
             const WelcomeContent(),
           ],
         ),

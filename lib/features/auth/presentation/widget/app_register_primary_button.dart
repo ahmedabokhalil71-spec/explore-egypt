@@ -10,6 +10,7 @@ class AppRegisterPrimaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
     return SizedBox(
@@ -21,9 +22,9 @@ class AppRegisterPrimaryButton extends StatelessWidget {
         },
         style: ElevatedButton.styleFrom(
           backgroundColor: AppColors.primary,
-          disabledBackgroundColor: AppColors.primary.withOpacity(0.4),
+          disabledBackgroundColor: AppColors.primary.withValues(alpha: 0.4),
           foregroundColor: AppColors.textPrimary,
-          disabledForegroundColor: AppColors.textPrimary.withOpacity(0.6),
+          disabledForegroundColor: AppColors.textPrimary.withValues(alpha: 0.6),
           elevation: 0,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(14.r),

@@ -78,6 +78,8 @@ class _MyAppState extends State<MyApp> {
 
   @override
   Widget build(BuildContext context) {
+    AppColors.setLightMode(_themeMode == ThemeMode.light);
+
     return ScreenUtilInit(
       designSize: const Size(375, 812),
       minTextAdapt: true,

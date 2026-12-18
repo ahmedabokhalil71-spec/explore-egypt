@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/features/auth/presentation/screen/registerscreen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
@@ -5,16 +7,13 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-// تأكد من استيراد ملف RegisterScreen الخاص بمشروعك
-// import 'package:explore_egypt/features/auth/presentation/screens/register_screen.dart';
-
 class AppAuthFooter extends StatelessWidget {
   const AppAuthFooter({super.key});
 
   void _onCreateAccount(BuildContext context) {
     Navigator.push(
       context,
-      MaterialPageRoute(builder: (context) => RegisterScreen()),
+      MaterialPageRoute(builder: (context) => const RegisterScreen()),
     );
   }
 

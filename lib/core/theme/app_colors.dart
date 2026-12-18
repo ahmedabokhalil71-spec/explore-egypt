@@ -7,7 +7,8 @@ abstract final class AppColors {
   static bool get isLightMode => _isLightMode;
 
   static const Color primary = Color(0xFFD4AF37);
-  static const Color primaryLight = Color(0xFFF2D675);
+  static Color get primaryLight =>
+      _isLightMode ? const Color(0xFF9A7B1C) : const Color(0xFFF2D675);
 
   static Color get background =>
       _isLightMode ? const Color(0xFFF5F3ED) : const Color(0xFF0D0D0D);

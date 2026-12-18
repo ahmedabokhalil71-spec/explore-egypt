@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/features/auth/presentation/widget/app_auth_top_bar.dart';
 import 'package:explore_egypt/features/auth/presentation/widget/app_confirm_password_field.dart';
@@ -17,54 +19,86 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
-class RegisterScreen extends StatelessWidget {
-  RegisterScreen({super.key});
+class RegisterScope extends InheritedWidget {
+  const RegisterScope({
+    super.key,
+    required this.passwordController,
+    required super.child,
+  });
 
+  final TextEditingController passwordController;
+
+  static RegisterScope? maybeOf(BuildContext context) {
+    return context.dependOnInheritedWidgetOfExactType<RegisterScope>();
+  }
+
+  @override
+  bool updateShouldNotify(RegisterScope oldWidget) {
+    return passwordController != oldWidget.passwordController;
+  }
+}
+
+class RegisterScreen extends StatefulWidget {
+  const RegisterScreen({super.key});
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
   final _formKey = GlobalKey<FormState>();
+  final _passwordController = TextEditingController();
+
+  @override
+  void dispose() {
+    _passwordController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.background,
-      body: SafeArea(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          child: Form(
-            key: _formKey,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const AppAuthTopBar(),
-                Gap(28.h),
-                const AppRegisterHeading(),
-                Gap(10.h),
-                const AppRegisterSubtitle(),
-                // Full Name
-                AppFullNameLabel(),
-                AppFullNameField(),
-                Gap(16.h),
-                // Email
-                AppRegisterEmailLabel(),
-                AppRegisterEmailField(),
-                Gap(16.h),
-                // Password
-                AppRegisterPasswordFieldLabel(),
-                AppRegisterPasswordField(),
-                Gap(16.h),
-                // Confirm Password
-                AppConfirmPasswordFieldLabel(),
-                AppConfirmPasswordField(),
-                Gap(18.h),
-                // Terms & Conditions
-                AppRegisterTermsCheckbox(),
-                Gap(24.h),
-                // Create Account Button
-                AppRegisterPrimaryButton(),
-                Gap(28.h),
-                // Already have an account? Login
-                AppRegisterAuthFooter(),
-                Gap(12.h),
-              ],
+    Theme.of(context);
+    return RegisterScope(
+      passwordController: _passwordController,
+      child: Scaffold(
+        backgroundColor: AppColors.background,
+        body: SafeArea(
+          child: SingleChildScrollView(
+            padding: EdgeInsetsDirectional.symmetric(
+              horizontal: 24.w,
+              vertical: 16.h,
+            ),
+            child: Form(
+              key: _formKey,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const AppAuthTopBar(),
+                  Gap(28.h),
+                  const AppRegisterHeading(),
+                  Gap(10.h),
+                  const AppRegisterSubtitle(),
+                  Gap(24.h),
+                  const AppFullNameLabel(),
+                  const AppFullNameField(),
+                  Gap(16.h),
+                  const AppRegisterEmailLabel(),
+                  const AppRegisterEmailField(),
+                  Gap(16.h),
+                  const AppRegisterPasswordFieldLabel(),
+                  const AppRegisterPasswordField(),
+                  Gap(16.h),
+                  const AppConfirmPasswordFieldLabel(),
+                  const AppConfirmPasswordField(),
+                  Gap(18.h),
+                  const AppRegisterTermsCheckbox(),
+                  Gap(24.h),
+                  const AppRegisterPrimaryButton(),
+                  Gap(28.h),
+                  const AppRegisterAuthFooter(),
+                  Gap(12.h),
+                ],
+              ),
             ),
           ),
         ),

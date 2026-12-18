@@ -1,9 +1,10 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:explore_egypt/core/theme/app_colors.dart';
-import 'package:explore_egypt/features/auth/presentation/screen/welcome_screen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:gap/gap.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:gap/gap.dart';
 
 class ExploreEgyptLogo extends StatelessWidget {
   const ExploreEgyptLogo({super.key});
@@ -17,7 +18,7 @@ class ExploreEgyptLogo extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         CustomPaint(
-          size: const Size(36, 26),
+          size: Size(36.w, 26.h),
           painter: PyramidLogoPainter(color: AppColors.primary),
         ),
         Gap(8.h),
@@ -25,7 +26,7 @@ class ExploreEgyptLogo extends StatelessWidget {
           l10n.exploreEgypt,
           style: textTheme.bodySmall?.copyWith(
             color: AppColors.primary,
-            fontSize: 10,
+            fontSize: 10.sp,
             fontWeight: FontWeight.w600,
             letterSpacing: 2.2,
           ),
@@ -35,11 +36,10 @@ class ExploreEgyptLogo extends StatelessWidget {
   }
 }
 
-/// رسام مخصص لأيقونة الهرم
 class PyramidLogoPainter extends CustomPainter {
-  final Color color;
+  const PyramidLogoPainter({required this.color});
 
-  PyramidLogoPainter({required this.color});
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -61,5 +61,7 @@ class PyramidLogoPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
+  bool shouldRepaint(covariant PyramidLogoPainter oldDelegate) {
+    return oldDelegate.color != color;
+  }
 }

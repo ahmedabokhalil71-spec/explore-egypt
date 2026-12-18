@@ -1,3 +1,4 @@
+import 'package:explore_egypt/core/constants/app_images.dart';
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -5,9 +6,6 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeFeaturedCard extends StatelessWidget {
   const HomeFeaturedCard({super.key});
-
-  static const String _featuredImageUrl =
-      'https://images.unsplash.com/photo-1503177119275-0aa32b3a9368?auto=format&fit=crop&w=1000&q=80';
 
   @override
   Widget build(BuildContext context) {
@@ -26,19 +24,10 @@ class HomeFeaturedCard extends StatelessWidget {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          Image.network(
-            _featuredImageUrl,
+          Image.asset(
+            AppImages.pyramids,
             fit: BoxFit.cover,
-            loadingBuilder: (context, child, progress) {
-              if (progress == null) return child;
-              return const Center(
-                child: CircularProgressIndicator(
-                  strokeWidth: 2,
-                  color: AppColors.primary,
-                ),
-              );
-            },
-            errorBuilder: (_, __, ___) => Container(
+            errorBuilder: (_, _, _) => Container(
               color: AppColors.surfaceElevated,
               alignment: Alignment.center,
               child: Icon(

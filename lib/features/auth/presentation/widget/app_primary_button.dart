@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/features/home/presentation/screen/homescreen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
@@ -5,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class AppPrimaryButton extends StatelessWidget {
-  AppPrimaryButton({super.key});
+  const AppPrimaryButton({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,7 +19,7 @@ class AppPrimaryButton extends StatelessWidget {
       height: 52.h,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(26.r),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           colors: [AppColors.primaryLight, AppColors.primary],
           begin: Alignment.centerLeft,
           end: Alignment.centerRight,
