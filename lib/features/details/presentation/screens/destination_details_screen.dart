@@ -1,6 +1,10 @@
 import 'dart:math' as math;
 
 import 'package:explore_egypt/core/theme/app_colors.dart';
+import 'package:explore_egypt/features/map/presentation/screens/map_directions_screen.dart';
+import 'package:explore_egypt/features/payment/presentation/screens/payment_methods_screen.dart';
+import 'package:explore_egypt/features/video/presentation/screens/video_library_screen.dart';
+import 'package:latlong2/latlong.dart';
 import 'package:explore_egypt/features/details/presentation/screens/all_photo.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -377,7 +381,18 @@ class _DestinationDetailsScreenState extends State<DestinationDetailsScreen> {
           Expanded(
             flex: 4,
             child: OutlinedButton.icon(
-              onPressed: () {},
+              onPressed: () {
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => MapDirectionsScreen(
+                      destinationTitle: widget.title ?? '',
+                      destinationLatLng: (widget.title ?? '').contains('الكرنك')
+                          ? const LatLng(25.7188, 32.6573)
+                          : const LatLng(29.9792, 31.1342),
+                    ),
+                  ),
+                );
+              },
               icon: Icon(
                 Icons.map_outlined,
                 color: AppColors.primary,
@@ -406,7 +421,7 @@ class _DestinationDetailsScreenState extends State<DestinationDetailsScreen> {
           Expanded(
             flex: 6,
             child: ElevatedButton(
-              onPressed: () {},
+              onPressed: () => _showTripPlanSheet(context),
               style: ElevatedButton.styleFrom(
                 backgroundColor: AppColors.primary,
                 foregroundColor: AppColors.black,
@@ -424,6 +439,101 @@ class _DestinationDetailsScreenState extends State<DestinationDetailsScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  void _showTripPlanSheet(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: AppColors.surface,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(24.r)),
+      ),
+      builder: (sheetContext) {
+        return Padding(
+          padding: EdgeInsets.all(20.w),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                'خطة الرحلة • ${widget.title}',
+                style: TextStyle(
+                  color: AppColors.textPrimary,
+                  fontSize: 17.sp,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+              SizedBox(height: 6.h),
+              Text(
+                '${widget.location} • جولة سياحية متكاملة مع مرشد معتمد وتذاكر الدخول',
+                style: TextStyle(
+                  color: AppColors.textSecondary,
+                  fontSize: 12.5.sp,
+                ),
+              ),
+              SizedBox(height: 16.h),
+              OutlinedButton.icon(
+                onPressed: () {
+                  Navigator.of(sheetContext).pop();
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => VideoLibraryScreen(
+                        initialFilterQuery:
+                            (widget.title ?? '').contains('الكرنك')
+                            ? 'الكرنك'
+                            : null,
+                      ),
+                    ),
+                  );
+                },
+                icon: Icon(Icons.play_circle_outline, color: AppColors.primary),
+                label: Text(
+                  'مشاهدة فيديو المعلم',
+                  style: TextStyle(
+                    color: AppColors.primary,
+                    fontSize: 13.5.sp,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(color: AppColors.primary),
+                  padding: EdgeInsets.symmetric(vertical: 12.h),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                ),
+              ),
+              SizedBox(height: 10.h),
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.of(sheetContext).pop();
+                  Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) => const PaymentMethodsScreen(),
+                    ),
+                  );
+                },
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: AppColors.primary,
+                  padding: EdgeInsets.symmetric(vertical: 14.h),
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(12.r),
+                  ),
+                ),
+                child: Text(
+                  'احجز وادفع الآن',
+                  style: TextStyle(
+                    color: Colors.black,
+                    fontSize: 14.5.sp,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
     );
   }
 }
