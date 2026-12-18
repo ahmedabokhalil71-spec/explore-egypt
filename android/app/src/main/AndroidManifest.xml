@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <application
-        android:label="explore_egypt"
+        android:label="Tripora"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
