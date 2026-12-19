@@ -1,7 +1,8 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:explore_egypt/core/constants/app_images.dart';
 import 'package:explore_egypt/core/theme/app_colors.dart';
-import 'package:explore_egypt/features/map/presentation/screens/map_screen.dart';
+import 'package:explore_egypt/features/details/presentation/screens/destination_details_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -11,12 +12,17 @@ class MapDestinationPreviewCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scope = MapScope.of(context);
-    final pin = scope.selectedPin;
+    final isAr = Localizations.localeOf(context).languageCode == 'ar';
     final textTheme = Theme.of(context).textTheme;
 
     return GestureDetector(
-      onTap: scope.onOpenLandmarkPreview,
+      onTap: () {
+        Navigator.of(context).push(
+          MaterialPageRoute<void>(
+            builder: (_) => const DestinationDetailsScreen(),
+          ),
+        );
+      },
       child: Container(
         padding: EdgeInsetsDirectional.all(12.r),
         decoration: BoxDecoration(
@@ -39,7 +45,7 @@ class MapDestinationPreviewCard extends StatelessWidget {
                 width: 72.r,
                 height: 68.r,
                 child: Image.asset(
-                  pin.imagePath,
+                  AppImages.pyramids,
                   fit: BoxFit.cover,
                   errorBuilder: (_, _, _) => Container(
                     color: AppColors.surfaceElevated,
@@ -60,7 +66,7 @@ class MapDestinationPreviewCard extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    scope.isAr ? pin.distanceCityAr : pin.distanceCityEn,
+                    isAr ? 'على بعد 12 كم • الجيزة' : '12 km away • Giza',
                     style: TextStyle(
                       color: AppColors.primary,
                       fontSize: 11.sp,
@@ -69,7 +75,9 @@ class MapDestinationPreviewCard extends StatelessWidget {
                   ),
                   Gap(3.h),
                   Text(
-                    scope.isAr ? pin.titleAr : pin.titleEn,
+                    isAr
+                        ? 'الأهرامات العظيمة وأبو الهول'
+                        : 'Great Pyramids & Sphinx',
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                     style: textTheme.bodyMedium?.copyWith(
@@ -90,7 +98,9 @@ class MapDestinationPreviewCard extends StatelessWidget {
                       Gap(4.w),
                       Expanded(
                         child: Text(
-                          '${pin.rating} â€¢ ${scope.isAr ? pin.categoryLabelAr : pin.categoryLabelEn}',
+                          isAr
+                              ? '4.9 • موقع تاريخي'
+                              : '4.9 • Historical Site',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(

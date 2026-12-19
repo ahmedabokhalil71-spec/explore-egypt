@@ -1,7 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:explore_egypt/core/theme/app_colors.dart';
-import 'package:explore_egypt/features/map/presentation/screens/map_screen.dart';
+import 'package:explore_egypt/features/map/presentation/widget/map_canvas_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -12,7 +12,6 @@ class MapZoomControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Theme.of(context);
-    final scope = MapScope.of(context);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -27,7 +26,7 @@ class MapZoomControls extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               InkWell(
-                onTap: scope.onZoomIn,
+                onTap: MapCanvasView.zoomIn,
                 borderRadius: BorderRadius.circular(12.r),
                 child: SizedBox(
                   width: 38.r,
@@ -41,7 +40,7 @@ class MapZoomControls extends StatelessWidget {
               ),
               Divider(height: 1, thickness: 1, color: AppColors.border),
               InkWell(
-                onTap: scope.onZoomOut,
+                onTap: MapCanvasView.zoomOut,
                 borderRadius: BorderRadius.circular(12.r),
                 child: SizedBox(
                   width: 38.r,
@@ -58,7 +57,7 @@ class MapZoomControls extends StatelessWidget {
         ),
         Gap(10.h),
         GestureDetector(
-          onTap: scope.onRecenter,
+          onTap: () => MapCanvasView.locateUser(context),
           child: Container(
             width: 40.r,
             height: 40.r,

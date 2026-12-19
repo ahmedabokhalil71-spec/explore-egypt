@@ -1,9 +1,7 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:explore_egypt/core/theme/app_colors.dart';
-import 'package:explore_egypt/features/notifications/presentation/cubit/notifications_cubit.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 
@@ -14,46 +12,36 @@ class NotificationPreferencesList extends StatelessWidget {
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
 
-    return BlocBuilder<NotificationsCubit, NotificationsState>(
-      builder: (context, state) {
-        final cubit = context.read<NotificationsCubit>();
-
-        return Column(
-          children: [
-            _buildPreferenceTile(
-              textTheme: textTheme,
-              title: 'الإشعارات الفورية',
-              subtitle: 'تنبيهات فورية لأحدث العروض والرحلات',
-              value: state.instantAlerts,
-              onChanged: cubit.toggleInstantAlerts,
-            ),
-            Gap(12.h),
-            _buildPreferenceTile(
-              textTheme: textTheme,
-              title: 'تذكيرات الرحلات',
-              subtitle: 'تنبيهات بمواعيد الحجوزات والجولات القادمة',
-              value: state.tripReminders,
-              onChanged: cubit.toggleTripReminders,
-            ),
-            Gap(12.h),
-            _buildPreferenceTile(
-              textTheme: textTheme,
-              title: 'تحديثات الحجوزات',
-              subtitle: 'إشعارات عند تأكيد أو تعديل أي حجز',
-              value: state.bookingUpdates,
-              onChanged: cubit.toggleBookingUpdates,
-            ),
-            Gap(12.h),
-            _buildPreferenceTile(
-              textTheme: textTheme,
-              title: 'الإشعارات الترويجية',
-              subtitle: 'عروض موسمية وخصومات حصرية',
-              value: state.promotionalOffers,
-              onChanged: cubit.togglePromotionalOffers,
-            ),
-          ],
-        );
-      },
+    return Column(
+      children: [
+        _buildPreferenceTile(
+          textTheme: textTheme,
+          title: 'الإشعارات الفورية',
+          subtitle: 'تنبيهات فورية لأحدث العروض والرحلات',
+          value: true,
+        ),
+        Gap(12.h),
+        _buildPreferenceTile(
+          textTheme: textTheme,
+          title: 'تذكيرات الرحلات',
+          subtitle: 'تنبيهات بمواعيد الحجوزات والجولات القادمة',
+          value: true,
+        ),
+        Gap(12.h),
+        _buildPreferenceTile(
+          textTheme: textTheme,
+          title: 'تحديثات الحجوزات',
+          subtitle: 'إشعارات عند تأكيد أو تعديل أي حجز',
+          value: true,
+        ),
+        Gap(12.h),
+        _buildPreferenceTile(
+          textTheme: textTheme,
+          title: 'الإشعارات الترويجية',
+          subtitle: 'عروض موسمية وخصومات حصرية',
+          value: false,
+        ),
+      ],
     );
   }
 
@@ -62,7 +50,6 @@ class NotificationPreferencesList extends StatelessWidget {
     required String title,
     required String subtitle,
     required bool value,
-    required ValueChanged<bool> onChanged,
   }) {
     return Container(
       padding: EdgeInsetsDirectional.symmetric(
@@ -103,7 +90,7 @@ class NotificationPreferencesList extends StatelessWidget {
           Gap(10.w),
           Switch(
             value: value,
-            onChanged: onChanged,
+            onChanged: (_) {},
             activeThumbColor: AppColors.black,
             activeTrackColor: AppColors.primary,
           ),

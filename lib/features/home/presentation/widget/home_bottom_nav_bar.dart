@@ -1,24 +1,29 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:explore_egypt/core/theme/app_colors.dart';
-import 'package:explore_egypt/features/home/presentation/cubit/home_nav_cubit.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 class HomeBottomNavBar extends StatelessWidget {
   const HomeBottomNavBar({super.key});
+
+  static final ValueNotifier<int> currentIndex = ValueNotifier<int>(0);
+  static final Set<int> visitedTabs = {0};
+
+  static void selectTab(int index) {
+    visitedTabs.add(index);
+    currentIndex.value = index;
+  }
 
   @override
   Widget build(BuildContext context) {
     Theme.of(context);
     final l10n = AppLocalizations.of(context)!;
 
-    return BlocBuilder<HomeNavCubit, HomeNavState>(
-      builder: (context, state) {
-        final currentIndex = state.currentIndex;
-
+    return ValueListenableBuilder<int>(
+      valueListenable: currentIndex,
+      builder: (context, index, _) {
         return Container(
           decoration: BoxDecoration(
             color: AppColors.surface,
@@ -32,16 +37,14 @@ class HomeBottomNavBar extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceAround,
                 children: [
                   GestureDetector(
-                    onTap: () => context.read<HomeNavCubit>().changeTab(0),
+                    onTap: () => selectTab(0),
                     behavior: HitTestBehavior.opaque,
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          currentIndex == 0
-                              ? Icons.home_filled
-                              : Icons.home_outlined,
-                          color: currentIndex == 0
+                          index == 0 ? Icons.home_filled : Icons.home_outlined,
+                          color: index == 0
                               ? AppColors.primary
                               : AppColors.textSecondary,
                           size: 20.sp,
@@ -50,11 +53,11 @@ class HomeBottomNavBar extends StatelessWidget {
                         Text(
                           l10n.navHome,
                           style: TextStyle(
-                            color: currentIndex == 0
+                            color: index == 0
                                 ? AppColors.primary
                                 : AppColors.textSecondary,
                             fontSize: 11.sp,
-                            fontWeight: currentIndex == 0
+                            fontWeight: index == 0
                                 ? FontWeight.w600
                                 : FontWeight.w400,
                           ),
@@ -63,16 +66,14 @@ class HomeBottomNavBar extends StatelessWidget {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () => context.read<HomeNavCubit>().changeTab(1),
+                    onTap: () => selectTab(1),
                     behavior: HitTestBehavior.opaque,
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          currentIndex == 1
-                              ? Icons.explore
-                              : Icons.explore_outlined,
-                          color: currentIndex == 1
+                          index == 1 ? Icons.explore : Icons.explore_outlined,
+                          color: index == 1
                               ? AppColors.primary
                               : AppColors.textSecondary,
                           size: 20.sp,
@@ -81,11 +82,11 @@ class HomeBottomNavBar extends StatelessWidget {
                         Text(
                           l10n.navExplore,
                           style: TextStyle(
-                            color: currentIndex == 1
+                            color: index == 1
                                 ? AppColors.primary
                                 : AppColors.textSecondary,
                             fontSize: 11.sp,
-                            fontWeight: currentIndex == 1
+                            fontWeight: index == 1
                                 ? FontWeight.w600
                                 : FontWeight.w400,
                           ),
@@ -94,14 +95,14 @@ class HomeBottomNavBar extends StatelessWidget {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () => context.read<HomeNavCubit>().changeTab(2),
+                    onTap: () => selectTab(2),
                     behavior: HitTestBehavior.opaque,
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          currentIndex == 2 ? Icons.map : Icons.map_outlined,
-                          color: currentIndex == 2
+                          index == 2 ? Icons.map : Icons.map_outlined,
+                          color: index == 2
                               ? AppColors.primary
                               : AppColors.textSecondary,
                           size: 20.sp,
@@ -110,11 +111,11 @@ class HomeBottomNavBar extends StatelessWidget {
                         Text(
                           l10n.navMap,
                           style: TextStyle(
-                            color: currentIndex == 2
+                            color: index == 2
                                 ? AppColors.primary
                                 : AppColors.textSecondary,
                             fontSize: 11.sp,
-                            fontWeight: currentIndex == 2
+                            fontWeight: index == 2
                                 ? FontWeight.w600
                                 : FontWeight.w400,
                           ),
@@ -123,16 +124,14 @@ class HomeBottomNavBar extends StatelessWidget {
                     ),
                   ),
                   GestureDetector(
-                    onTap: () => context.read<HomeNavCubit>().changeTab(3),
+                    onTap: () => selectTab(3),
                     behavior: HitTestBehavior.opaque,
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
                       children: [
                         Icon(
-                          currentIndex == 3
-                              ? Icons.person
-                              : Icons.person_outline,
-                          color: currentIndex == 3
+                          index == 3 ? Icons.person : Icons.person_outline,
+                          color: index == 3
                               ? AppColors.primary
                               : AppColors.textSecondary,
                           size: 20.sp,
@@ -141,11 +140,11 @@ class HomeBottomNavBar extends StatelessWidget {
                         Text(
                           l10n.navProfile,
                           style: TextStyle(
-                            color: currentIndex == 3
+                            color: index == 3
                                 ? AppColors.primary
                                 : AppColors.textSecondary,
                             fontSize: 11.sp,
-                            fontWeight: currentIndex == 3
+                            fontWeight: index == 3
                                 ? FontWeight.w600
                                 : FontWeight.w400,
                           ),

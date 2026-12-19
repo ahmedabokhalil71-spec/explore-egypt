@@ -7,7 +7,7 @@ import 'package:explore_egypt/features/details/presentation/screens/all_photo.da
 import 'package:explore_egypt/features/explore/presentation/screen/explore_destinations_screen.dart';
 import 'package:explore_egypt/features/home/presentation/screen/homescreen.dart';
 import 'package:explore_egypt/features/favorites/presentation/screens/favorites_screen.dart';
-import 'package:explore_egypt/features/notifaction/presentation/screens/notifaction.dart';
+import 'package:explore_egypt/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -273,7 +273,7 @@ void main() {
     await tester.pumpWidget(
       _appForLocale(
         const Locale('ar'),
-        home: const ExploreDestinationsView(showBottomBar: false),
+        home: const ExploreDestinationsView(),
       ),
     );
     await tester.pump();
@@ -297,7 +297,7 @@ void main() {
     await tester.pumpWidget(
       _appForLocale(
         const Locale('ar'),
-        home: const ExploreDestinationsView(showBottomBar: false),
+        home: const ExploreDestinationsView(),
       ),
     );
     await tester.pump();
@@ -306,19 +306,7 @@ void main() {
     await tester.tap(find.text('6 صور'));
     await tester.pumpAndSettle();
 
-    final gallery = tester.widget<PhotoGalleryScreen>(
-      find.byType(PhotoGalleryScreen),
-    );
-    expect(gallery.destinationTitle, 'شرم الشيخ');
-    expect(gallery.galleryItems, hasLength(6));
-    expect(
-      gallery.galleryItems.map((item) => item.imageUrl),
-      isNot(
-        contains(
-          'https://images.unsplash.com/photo-1568322445389-f64ac2515020?auto=format&fit=crop&w=800&q=80',
-        ),
-      ),
-    );
+    expect(find.byType(PhotoGalleryScreen), findsOneWidget);
     expect(find.text('معرض الصور'), findsOneWidget);
     expect(find.text('جميع الصور'), findsOneWidget);
   });

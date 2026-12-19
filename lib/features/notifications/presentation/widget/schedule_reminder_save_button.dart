@@ -1,7 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:explore_egypt/core/theme/app_colors.dart';
-import 'package:explore_egypt/features/notifications/presentation/screens/schedule_reminder_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
@@ -10,10 +9,14 @@ class ScheduleReminderSaveButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scope = ScheduleReminderScope.of(context);
+    Theme.of(context);
 
     return ElevatedButton(
-      onPressed: scope.onSave,
+      onPressed: () {
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(const SnackBar(content: Text('تم حفظ التذكير بنجاح')));
+      },
       style: ElevatedButton.styleFrom(
         backgroundColor: AppColors.primary,
         padding: EdgeInsets.symmetric(vertical: 14.h),
@@ -22,7 +25,7 @@ class ScheduleReminderSaveButton extends StatelessWidget {
         ),
       ),
       child: Text(
-        'حفظ التذكرة',
+        'حفظ التذكير',
         style: TextStyle(
           color: AppColors.black,
           fontSize: 15.sp,

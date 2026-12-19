@@ -1,6 +1,6 @@
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/features/details/presentation/widget/destination_trip_plan_sheet.dart';
-import 'package:explore_egypt/features/map/presentation/screens/map_directions_screen.dart';
+import 'package:explore_egypt/features/map/presentation/screens/map_screen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -29,7 +29,7 @@ class DestinationActionsBar extends StatelessWidget {
               onPressed: () {
                 Navigator.of(context).push(
                   MaterialPageRoute<void>(
-                    builder: (_) => const MapDirectionsScreen(),
+                    builder: (_) => const MapScreen(),
                   ),
                 );
               },

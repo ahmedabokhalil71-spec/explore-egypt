@@ -1,7 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
 import 'package:explore_egypt/core/theme/app_colors.dart';
-import 'package:explore_egypt/features/notifications/presentation/screens/schedule_reminder_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
@@ -11,7 +10,6 @@ class ScheduleReminderForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final scope = ScheduleReminderScope.of(context);
     final textTheme = Theme.of(context).textTheme;
 
     return Column(
@@ -20,27 +18,27 @@ class ScheduleReminderForm extends StatelessWidget {
         _buildInputField(
           textTheme: textTheme,
           label: 'عنوان التذكير',
-          controller: scope.titleController,
+          initialValue: 'جولة شروق الشمس في الجيزة',
         ),
         Gap(14.h),
         _buildInputField(
           textTheme: textTheme,
           label: 'اختر التاريخ',
-          controller: scope.dateController,
+          initialValue: '15/12/2026',
           icon: Icons.calendar_today_outlined,
         ),
         Gap(14.h),
         _buildInputField(
           textTheme: textTheme,
           label: 'اختر الوقت',
-          controller: scope.timeController,
+          initialValue: '07:30 AM',
           icon: Icons.access_time,
         ),
         Gap(14.h),
         _buildInputField(
           textTheme: textTheme,
           label: 'نوع التذكير',
-          controller: scope.typeController,
+          initialValue: 'موعد انطلاق الرحلة',
           icon: Icons.notifications_none,
         ),
       ],
@@ -50,7 +48,7 @@ class ScheduleReminderForm extends StatelessWidget {
   Widget _buildInputField({
     required TextTheme textTheme,
     required String label,
-    required TextEditingController controller,
+    required String initialValue,
     IconData? icon,
   }) {
     return Column(
@@ -72,8 +70,8 @@ class ScheduleReminderForm extends StatelessWidget {
             borderRadius: BorderRadius.circular(14.r),
             border: Border.all(color: AppColors.border),
           ),
-          child: TextField(
-            controller: controller,
+          child: TextFormField(
+            initialValue: initialValue,
             style: textTheme.bodyMedium?.copyWith(
               color: AppColors.textPrimary,
               fontSize: 13.5.sp,

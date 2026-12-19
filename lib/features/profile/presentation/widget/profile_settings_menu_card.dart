@@ -1,5 +1,5 @@
 import 'package:explore_egypt/core/theme/app_colors.dart';
-import 'package:explore_egypt/features/notifications/presentation/screens/notification_preferences_screen.dart';
+import 'package:explore_egypt/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:explore_egypt/features/profile/presentation/screens/profile_screen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
@@ -72,7 +72,7 @@ class ProfileSettingsMenuCard extends StatelessWidget {
             onTap: () {
               Navigator.of(context).push(
                 MaterialPageRoute<void>(
-                  builder: (_) => const NotificationPreferencesScreen(),
+                  builder: (_) => const NotificationsScreen(),
                 ),
               );
             },

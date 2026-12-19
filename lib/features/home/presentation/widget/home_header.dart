@@ -2,8 +2,7 @@
 
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/features/favorites/presentation/screens/favorites_screen.dart';
-import 'package:explore_egypt/features/notifaction/presentation/screens/notifaction.dart';
-import 'package:explore_egypt/features/video/presentation/screens/video_library_screen.dart';
+import 'package:explore_egypt/features/notifications/presentation/screens/notifications_screen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -57,33 +56,8 @@ class HomeHeader extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Container(
-              width: 40.r,
-              height: 40.r,
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                shape: BoxShape.circle,
-                border: Border.all(color: AppColors.border),
-              ),
-              child: IconButton(
-                tooltip: 'مكتبة الفيديو',
-                onPressed: () {
-                  Navigator.of(context).push(
-                    MaterialPageRoute<void>(
-                      builder: (_) => const VideoLibraryScreen(),
-                    ),
-                  );
-                },
-                padding: EdgeInsets.zero,
-                constraints: BoxConstraints.tightFor(width: 40.r, height: 40.r),
-                icon: Icon(
-                  Icons.play_circle_outline_rounded,
-                  color: AppColors.textPrimary,
-                  size: 20.sp,
-                ),
-              ),
-            ),
             SizedBox(width: 8.w),
+
             Container(
               width: 40.r,
               height: 40.r,
@@ -128,6 +102,7 @@ class HomeHeader extends StatelessWidget {
                 ),
               ),
             ),
+
             SizedBox(width: 8.w),
             Container(
               width: 40.r,
