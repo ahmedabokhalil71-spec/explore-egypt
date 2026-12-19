@@ -34,10 +34,26 @@ class _MapCanvasViewState extends State<MapCanvasView> {
   static const double _maxZoom = 18.0;
 
   static const List<double> _darkTileMatrix = [
-    -0.85, 0, 0, 0, 235,
-    0, -0.85, 0, 0, 235,
-    0, 0, -0.85, 0, 235,
-    0, 0, 0, 1, 0,
+    -0.85,
+    0,
+    0,
+    0,
+    235,
+    0,
+    -0.85,
+    0,
+    0,
+    235,
+    0,
+    0,
+    -0.85,
+    0,
+    235,
+    0,
+    0,
+    0,
+    1,
+    0,
   ];
 
   final MapController _mapController = MapController();
@@ -105,25 +121,19 @@ class _MapCanvasViewState extends State<MapCanvasView> {
   void _startPositionStream() {
     _positionSubscription?.cancel();
     final settings = defaultTargetPlatform == TargetPlatform.android
-        ? AndroidSettings(
-            accuracy: LocationAccuracy.high,
-            distanceFilter: 10,
-          )
+        ? AndroidSettings(accuracy: LocationAccuracy.high, distanceFilter: 10)
         : const LocationSettings(
             accuracy: LocationAccuracy.high,
             distanceFilter: 10,
           );
 
-    _positionSubscription = Geolocator.getPositionStream(
-      locationSettings: settings,
-    ).listen(
-      (position) {
-        final next = LatLng(position.latitude, position.longitude);
-        final isFirstFix = _userLocation == null;
-        _moveToUser(next, moveCamera: isFirstFix);
-      },
-      onError: (_) {},
-    );
+    _positionSubscription =
+        Geolocator.getPositionStream(locationSettings: settings)
+            .listen((position) {
+              final next = LatLng(position.latitude, position.longitude);
+              final isFirstFix = _userLocation == null;
+              _moveToUser(next, moveCamera: isFirstFix);
+            }, onError: (_) {});
   }
 
   Future<void> _requestAndMoveToUserLocation({

@@ -16,25 +16,16 @@ class PaymentSimulationNoticeCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: AppColors.primary.withValues(alpha: 0.12),
         borderRadius: BorderRadius.circular(14.r),
-        border: Border.all(
-          color: AppColors.primary.withValues(alpha: 0.45),
-        ),
+        border: Border.all(color: AppColors.primary.withValues(alpha: 0.45)),
       ),
       child: Row(
         children: [
-          Icon(
-            Icons.info_outline,
-            color: AppColors.primary,
-            size: 20.sp,
-          ),
+          Icon(Icons.info_outline, color: AppColors.primary, size: 20.sp),
           Gap(10.w),
           Expanded(
             child: Text(
               'Ù…Ø­Ø§ÙƒØ§Ø© Ø¯ÙØ¹ Ù…Ø­Ù„ÙŠØ© ÙÙ‚Ø· - Ù„Ø§ ÙŠØªÙ… Ø·Ù„Ø¨ Ø£Ùˆ Ø­ÙØ¸ Ø£ÙŠ Ø¨ÙŠØ§Ù†Ø§Øª Ø¨Ø·Ø§Ù‚Ø© Ø­Ù‚ÙŠÙ‚ÙŠØ©',
-              style: TextStyle(
-                color: AppColors.textPrimary,
-                fontSize: 12.sp,
-              ),
+              style: TextStyle(color: AppColors.textPrimary, fontSize: 12.sp),
             ),
           ),
         ],

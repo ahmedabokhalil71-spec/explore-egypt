@@ -19,10 +19,7 @@ class PaymentReceiptCard extends StatelessWidget {
       children: [
         Text(
           label,
-          style: TextStyle(
-            color: AppColors.textSecondary,
-            fontSize: 12.5.sp,
-          ),
+          style: TextStyle(color: AppColors.textSecondary, fontSize: 12.5.sp),
         ),
         Text(
           value,
@@ -66,10 +63,7 @@ class PaymentReceiptCard extends StatelessWidget {
             value: '14 Ø¯ÙŠØ³Ù…Ø¨Ø± 2026',
           ),
           Gap(10.h),
-          _buildDetailRow(
-            label: 'Ø§Ù„ÙˆØ³ÙŠÙ„Ø©',
-            value: methodLabel,
-          ),
+          _buildDetailRow(label: 'Ø§Ù„ÙˆØ³ÙŠÙ„Ø©', value: methodLabel),
           Divider(color: AppColors.border, height: 20.h),
           _buildDetailRow(
             label: 'Ø§Ù„Ù…Ø¨Ù„Øº Ø§Ù„Ø¥Ø¬Ù…Ø§Ù„ÙŠ',
