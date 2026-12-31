@@ -1,7 +1,10 @@
+import 'package:explore_egypt/core/constants/app_prefs_keys.dart';
+import 'package:explore_egypt/core/services/service_locator.dart';
 import 'package:explore_egypt/core/theme/app_theme.dart';
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/core/settings/app_settings_scope.dart';
-import 'package:explore_egypt/features/auth/presentation/screen/splachscreen.dart';
+import 'package:explore_egypt/features/auth/register/data/register/datasources/register_local_data_source.dart';
+import 'package:explore_egypt/features/auth/splash/presentation/screen/splachscreen.dart';
 import 'package:explore_egypt/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -10,29 +13,44 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  setupServiceLocator();
 
   final prefs = await SharedPreferences.getInstance();
-  final savedLanguage = prefs.getString('app_language') ?? 'en';
+  final savedLanguage = prefs.getString(AppPrefsKeys.appLanguage) ?? 'en';
   final initialLocale = savedLanguage == 'ar'
       ? const Locale('ar')
       : const Locale('en');
-  final initialThemeMode = prefs.getString('app_theme_mode') == 'light'
+  final initialThemeMode = prefs.getString(AppPrefsKeys.appThemeMode) == 'light'
       ? ThemeMode.light
       : ThemeMode.dark;
+  final hasCompletedOnboarding =
+      prefs.getBool(AppPrefsKeys.hasCompletedOnboarding) ?? false;
+  final currentSession =
+      await sl<RegisterLocalDataSource>().getCurrentSession();
+  final isLoggedIn = currentSession != null;
 
   runApp(
-    MyApp(initialLocale: initialLocale, initialThemeMode: initialThemeMode),
+    MyApp(
+      initialLocale: initialLocale,
+      initialThemeMode: initialThemeMode,
+      hasCompletedOnboarding: hasCompletedOnboarding,
+      isLoggedIn: isLoggedIn,
+    ),
   );
 }
 
 class MyApp extends StatefulWidget {
   final Locale initialLocale;
   final ThemeMode initialThemeMode;
+  final bool hasCompletedOnboarding;
+  final bool isLoggedIn;
 
   const MyApp({
     super.key,
     this.initialLocale = const Locale('en'),
     this.initialThemeMode = ThemeMode.dark,
+    this.hasCompletedOnboarding = false,
+    this.isLoggedIn = false,
   });
 
   @override
@@ -55,7 +73,7 @@ class _MyAppState extends State<MyApp> {
     if (_locale.languageCode == locale.languageCode) return;
 
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('app_language', locale.languageCode);
+    await prefs.setString(AppPrefsKeys.appLanguage, locale.languageCode);
 
     if (!mounted) return;
     setState(() {
@@ -67,7 +85,7 @@ class _MyAppState extends State<MyApp> {
     if (_themeMode == themeMode) return;
 
     final prefs = await SharedPreferences.getInstance();
-    await prefs.setString('app_theme_mode', themeMode.name);
+    await prefs.setString(AppPrefsKeys.appThemeMode, themeMode.name);
 
     if (!mounted) return;
     AppColors.setLightMode(themeMode == ThemeMode.light);
@@ -104,7 +122,11 @@ class _MyAppState extends State<MyApp> {
               GlobalWidgetsLocalizations.delegate,
             ],
             supportedLocales: AppLocalizations.supportedLocales,
-            home: SplashScreen(onLocaleChange: _changeLocale),
+            home: SplashScreen(
+              onLocaleChange: _changeLocale,
+              hasCompletedOnboarding: widget.hasCompletedOnboarding,
+              isLoggedIn: widget.isLoggedIn,
+            ),
           ),
         );
       },

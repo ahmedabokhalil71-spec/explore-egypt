@@ -16,6 +16,13 @@ class HomeBottomNavBar extends StatelessWidget {
     currentIndex.value = index;
   }
 
+  static void reset() {
+    visitedTabs
+      ..clear()
+      ..add(0);
+    currentIndex.value = 0;
+  }
+
   @override
   Widget build(BuildContext context) {
     Theme.of(context);

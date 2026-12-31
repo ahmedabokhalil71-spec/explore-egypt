@@ -1,6 +1,6 @@
 import 'package:explore_egypt/core/theme/app_colors.dart';
 import 'package:explore_egypt/core/theme/app_theme.dart';
-import 'package:explore_egypt/features/auth/presentation/screen/splachscreen.dart';
+import 'package:explore_egypt/features/auth/register/presentation/screen/splachscreen.dart';
 import 'package:explore_egypt/core/settings/app_settings_scope.dart';
 import 'package:explore_egypt/features/details/presentation/screens/destination_details_screen.dart';
 import 'package:explore_egypt/features/details/presentation/screens/all_photo.dart';
@@ -271,10 +271,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      _appForLocale(
-        const Locale('ar'),
-        home: const ExploreDestinationsView(),
-      ),
+      _appForLocale(const Locale('ar'), home: const ExploreDestinationsView()),
     );
     await tester.pump();
 
@@ -295,10 +292,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
 
     await tester.pumpWidget(
-      _appForLocale(
-        const Locale('ar'),
-        home: const ExploreDestinationsView(),
-      ),
+      _appForLocale(const Locale('ar'), home: const ExploreDestinationsView()),
     );
     await tester.pump();
     await tester.tap(find.text('شرم الشيخ'));

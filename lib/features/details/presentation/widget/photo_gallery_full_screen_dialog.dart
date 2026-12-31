@@ -25,18 +25,23 @@ class PhotoGalleryFullScreenDialog extends StatelessWidget {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(14.r),
-                child: InteractiveViewer(
-                  child: Image.asset(
-                    PhotoGalleryMainCard.images[index],
-                    fit: BoxFit.contain,
-                    errorBuilder: (_, _, _) => Container(
-                      color: AppColors.surfaceElevated,
-                      alignment: Alignment.center,
-                      padding: EdgeInsetsDirectional.all(32.r),
-                      child: Icon(
-                        Icons.image_not_supported_outlined,
-                        color: AppColors.primary,
-                        size: 26.sp,
+
+                child: SizedBox(
+                  height: 400.h, // زوّد الرقم حسب الارتفاع المطلوب
+                  width: double.infinity,
+                  child: InteractiveViewer(
+                    child: Image.asset(
+                      PhotoGalleryMainCard.images[index],
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, _, _) => Container(
+                        color: AppColors.surfaceElevated,
+                        alignment: Alignment.center,
+                        padding: EdgeInsetsDirectional.all(32.r),
+                        child: Icon(
+                          Icons.image_not_supported_outlined,
+                          color: AppColors.primary,
+                          size: 26.sp,
+                        ),
                       ),
                     ),
                   ),
